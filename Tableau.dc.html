@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet"><style>body{margin:0;background:#F2F8FC}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}.nb::-webkit-scrollbar{width:8px;height:8px}.nb::-webkit-scrollbar-thumb{background:#D3DFE7;border-radius:4px}a{color:#0079AD}a:hover{color:#00567F}input{font-family:inherit}</style></helmet>
+
+<div style="padding:24px;font-family:Manrope,system-ui,sans-serif;color:#06283A;background:#F2F8FC;min-height:100vh">
+<div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;overflow:hidden;max-width:1180px;margin:0 auto">
+
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 18px 14px">
+    <div style="min-width:0">
+      <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Transactions</div>
+      <div style="font-size:12px;font-weight:600;color:#7C8B96;margin-top:2px">{{ countLabel }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;margin-left:auto;flex-wrap:wrap">
+      <div style="height:40px;min-width:210px;border-radius:12px;border:1.5px solid #E3EDF4;background:#F8FBFD;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <span class="ms" style="font-size:19px;color:#8B9BA7">search</span>
+        <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Rechercher un libellé, un ID…" style="flex:1;border:none;outline:none;background:transparent;font-size:13px;font-weight:600;color:#06283A;min-width:0">
+      </div>
+      <div style="height:40px;padding:0 13px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="background:#F2F8FC"><span class="ms" style="font-size:18px">filter_list</span>Filtres</div>
+      <div style="height:40px;padding:0 13px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="background:#F2F8FC"><span class="ms" style="font-size:18px">download</span>Exporter</div>
+    </div>
+  </div>
+
+  <div class="nb" style="display:flex;gap:8px;padding:0 18px 14px;overflow-x:auto">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+      <div onClick="{{ t.pick }}" role="button" style="height:36px;padding:0 13px;border-radius:99px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:1.5px solid {{ t.border }}">{{ t.label }}<span style="font-size:11px;font-weight:800;opacity:.65">{{ t.count }}</span></div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 18px;background:#EAF5FB;border-top:1px solid #DCEBF5;border-bottom:1px solid #DCEBF5">
+      <span class="ms" style="font-size:19px;color:#0079AD">check_circle</span>
+      <div style="font-size:13px;font-weight:800">{{ selectionLabel }}</div>
+      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap">
+        <div style="height:34px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid #CFE3EF;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#0079AD;cursor:pointer"><span class="ms" style="font-size:17px">receipt_long</span>Générer les reçus</div>
+        <div style="height:34px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid #CFE3EF;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#0079AD;cursor:pointer"><span class="ms" style="font-size:17px">download</span>Exporter la sélection</div>
+        <div onClick="{{ clearSelection }}" role="button" style="height:34px;padding:0 12px;border-radius:10px;display:flex;align-items:center;font-size:12px;font-weight:800;color:#7C8B96;cursor:pointer">Annuler</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div class="nb" style="overflow-x:auto">
+  <div style="min-width:900px">
+
+    <div style="display:grid;grid-template-columns:{{ gridCols }};gap:12px;align-items:center;padding:10px 18px;background:#F8FBFD;border-top:1px solid #EEF4F8;border-bottom:1px solid #EEF4F8">
+      <div onClick="{{ toggleAll }}" role="button" style="width:19px;height:19px;border-radius:6px;border:1.5px solid {{ allBorder }};background:{{ allBg }};display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:15px;color:#fff">{{ allIcon }}</span></div>
+      <sc-for list="{{ cols }}" as="h" hint-placeholder-count="5">
+        <div onClick="{{ h.sort }}" role="button" style="display:flex;align-items:center;gap:5px;cursor:pointer;justify-content:{{ h.justify }}">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:{{ h.color }}">{{ h.label }}</div>
+          <span class="ms" style="font-size:15px;color:#B4C3CD;opacity:{{ h.arrowOpacity }}">{{ h.arrow }}</span>
+        </div>
+      </sc-for>
+      <div></div>
+    </div>
+
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+      <div style="display:grid;grid-template-columns:{{ gridCols }};gap:12px;align-items:center;padding:{{ rowPad }};border-bottom:1px solid #F3F7FA;background:{{ r.bg }}" style-hover="background:#F8FBFD">
+        <div onClick="{{ r.toggle }}" role="button" style="width:19px;height:19px;border-radius:6px;border:1.5px solid {{ r.checkBorder }};background:{{ r.checkBg }};display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:15px;color:#fff">{{ r.checkIcon }}</span></div>
+
+        <div style="display:flex;align-items:center;gap:11px;min-width:0">
+          <div style="width:{{ avatarSize }}px;height:{{ avatarSize }}px;flex:none;border-radius:11px;background:{{ r.iconBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:19px;color:{{ r.iconFg }}">{{ r.icon }}</span></div>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.label }}</div>
+            <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.ref }}</div>
+          </div>
+        </div>
+
+        <div style="min-width:0">
+          <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.entity }}</div>
+          <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px">{{ r.channel }}</div>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:700;color:#4A5A66;white-space:nowrap">{{ r.date }}</div>
+
+        <div style="justify-self:start">
+          <div style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:{{ r.statusBg }}">
+            <div style="width:6px;height:6px;border-radius:99px;background:{{ r.statusDot }}"></div>
+            <div style="font-size:11.5px;font-weight:800;color:{{ r.statusFg }};white-space:nowrap">{{ r.status }}</div>
+          </div>
+        </div>
+
+        <div style="text-align:right;font-size:13.5px;font-weight:800;color:{{ r.amountFg }};white-space:nowrap;font-variant-numeric:tabular-nums">{{ r.amount }}</div>
+
+        <div style="display:flex;align-items:center;justify-content:flex-end"><span class="ms" style="font-size:20px;color:#B4C3CD;cursor:pointer">more_vert</span></div>
+      </div>
+    </sc-for>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:46px 18px;text-align:center">
+        <span class="ms" style="font-size:34px;color:#C3D2DC">search_off</span>
+        <div style="font-size:14px;font-weight:800;margin-top:10px">Aucune opération ne correspond</div>
+        <div style="font-size:12.5px;font-weight:600;color:#7C8B96;margin-top:4px">Modifiez la recherche ou changez de filtre.</div>
+      </div>
+    </sc-if>
+
+  </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px">
+    <div style="font-size:12px;font-weight:700;color:#7C8B96">{{ pageLabel }}</div>
+    <div style="display:flex;align-items:center;gap:7px;margin-left:auto">
+      <div onClick="{{ prevPage }}" role="button" style="width:36px;height:36px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F2F8FC"><span class="ms" style="font-size:19px;color:#0079AD">chevron_left</span></div>
+      <sc-for list="{{ pages }}" as="p" hint-placeholder-count="3">
+        <div onClick="{{ p.pick }}" role="button" style="min-width:36px;height:36px;padding:0 10px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;cursor:pointer;background:{{ p.bg }};color:{{ p.fg }};border:1.5px solid {{ p.border }}">{{ p.label }}</div>
+      </sc-for>
+      <div onClick="{{ nextPage }}" role="button" style="width:36px;height:36px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F2F8FC"><span class="ms" style="font-size:19px;color:#0079AD">chevron_right</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:760},&quot;dense&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Affichage&quot;},&quot;zebra&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Affichage&quot;},&quot;rowsPerPage&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:6,&quot;min&quot;:4,&quot;max&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Affichage&quot;}}">
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const D = [
+      ['TX-90412','Encaissement QR','Ouaga 2000','QR marchand','20 sept. 09:14','Validé',185000,1,'qr_code_2'],
+      ['TX-90411','Virement fournisseur SOTRACO','WK Distribution','Virement SEPA-UEMOA','20 sept. 08:02','Validé',-1240000,-1,'north_east'],
+      ['TX-90408','Encaissement carte','Bobo Centre','TPE 4471-02','19 sept. 18:44','Validé',62400,1,'credit_card'],
+      ['TX-90403','Paie septembre (42 salariés)','WK Distribution','Lot de paie','19 sept. 16:20','À valider',-3860000,-1,'payments'],
+      ['TX-90399','Dépôt espèces agence Kwamé','WK Agro','Guichet agence','19 sept. 11:05','Validé',900000,1,'south_west'],
+      ['TX-90395','Frais logistiques Yopougon','WK Logistique','Prélèvement','18 sept. 15:31','Rejeté',-215000,-1,'local_shipping'],
+      ['TX-90390','Encaissement mobile money','Ouaga 2000','Wallet UEMOA','18 sept. 10:12','Validé',47500,1,'smartphone'],
+      ['TX-90384','Règlement facture SONABEL','WK Distribution','Facturier','17 sept. 09:48','Validé',-128300,-1,'receipt_long'],
+      ['TX-90377','Encaissement QR','Bobo Centre','QR marchand','16 sept. 19:02','En cours',33900,1,'qr_code_2'],
+      ['TX-90370','Transfert interne vers séquestre','Wend-Kuuni Holding','Interne','16 sept. 08:15',"Validé",-2000000,-1,'swap_horiz']
+    ].map(r=>({ref:r[0],label:r[1],entity:r[2],channel:r[3],date:r[4],status:r[5],amount:r[6],dir:r[7],icon:r[8]}));
+    this.state = {data:D, query:'', tab:'Toutes', sortKey:'date', sortDir:-1, sel:{}, page:1};
+  }
+
+  filtered(){
+    const q = this.state.query.trim().toLowerCase();
+    let out = this.state.data.filter(r=>{
+      if(this.state.tab==='Entrantes' && r.dir!==1) return false;
+      if(this.state.tab==='Sortantes' && r.dir!==-1) return false;
+      if(this.state.tab==='À valider' && r.status!=='À valider') return false;
+      if(this.state.tab==='Rejetées' && r.status!=='Rejeté') return false;
+      if(!q) return true;
+      return (r.label+' '+r.ref+' '+r.entity+' '+r.channel).toLowerCase().indexOf(q)>-1;
+    });
+    const k = this.state.sortKey, d = this.state.sortDir;
+    out = out.slice().sort((a,b)=>{
+      if(k==='amount') return (a.amount-b.amount)*d;
+      return String(a[k]).localeCompare(String(b[k]),'fr')*d;
+    });
+    return out;
+  }
+
+  sortBy(k){
+    this.setState(s=>({sortKey:k, sortDir: s.sortKey===k ? -s.sortDir : 1}));
+  }
+
+  renderVals(){
+    const dense = this.props.dense === true;
+    const zebra = this.props.zebra === true;
+    const perPage = this.props.rowsPerPage || 6;
+
+    const F = n => Math.abs(n).toLocaleString('fr-FR').replace(/\u202f|,/g,' ');
+    const statusMeta = {
+      'Validé':{bg:'#E4F6EE',fg:'#0A6F4C',dot:'#0E8F63'},
+      'À valider':{bg:'#FFF4CC',fg:'#6B5200',dot:'#C99700'},
+      'En cours':{bg:'#EAF5FB',fg:'#00567F',dot:'#009FE3'},
+      'Rejeté':{bg:'#FDE9E9',fg:'#8C2020',dot:'#D24545'}
+    };
+
+    const all = this.filtered();
+    const pageCount = Math.max(1, Math.ceil(all.length/perPage));
+    const page = Math.min(this.state.page, pageCount);
+    const slice = all.slice((page-1)*perPage, page*perPage);
+
+    const selIds = Object.keys(this.state.sel).filter(k=>this.state.sel[k]);
+    const allOn = slice.length>0 && slice.every(r=>this.state.sel[r.ref]);
+
+    const colDefs = [
+      {key:'label',label:'Opération',justify:'flex-start'},
+      {key:'entity',label:'Entité / canal',justify:'flex-start'},
+      {key:'date',label:'Date',justify:'flex-start'},
+      {key:'status',label:'Statut',justify:'flex-start'},
+      {key:'amount',label:'Montant',justify:'flex-end'}
+    ];
+
+    const tabDefs = ['Toutes','Entrantes','Sortantes','À valider','Rejetées'];
+    const tabCount = t => this.state.data.filter(r=>
+      t==='Toutes' ? true :
+      t==='Entrantes' ? r.dir===1 :
+      t==='Sortantes' ? r.dir===-1 :
+      t==='À valider' ? r.status==='À valider' : r.status==='Rejeté').length;
+
+    return {
+      gridCols: '22px minmax(220px,2.1fr) minmax(150px,1.4fr) minmax(120px,1fr) minmax(110px,1fr) minmax(120px,1fr) 28px',
+      rowPad: dense ? '9px 18px' : '14px 18px',
+      avatarSize: dense ? 30 : 36,
+      countLabel: all.length + (all.length>1 ? ' opérations · ' : ' opération · ') + (this.state.tab==='Toutes' ? 'tous les statuts' : this.state.tab.toLowerCase()),
+      query: this.state.query,
+      setQuery: e=>this.setState({query:e.target.value, page:1}),
+      tabs: tabDefs.map(t=>({
+        label:t, count:String(tabCount(t)),
+        bg: this.state.tab===t ? '#06283A' : '#fff',
+        fg: this.state.tab===t ? '#fff' : '#4A5A66',
+        border: this.state.tab===t ? '#06283A' : '#E3EDF4',
+        pick: ()=>this.setState({tab:t, page:1})
+      })),
+      cols: colDefs.map(c=>({
+        label:c.label, justify:c.justify,
+        color: this.state.sortKey===c.key ? '#06283A' : '#8B9BA7',
+        arrow: this.state.sortKey===c.key && this.state.sortDir===1 ? 'arrow_upward' : 'arrow_downward',
+        arrowOpacity: this.state.sortKey===c.key ? '1' : '0',
+        sort: ()=>this.sortBy(c.key)
+      })),
+      rows: slice.map((r,i)=>{
+        const on = !!this.state.sel[r.ref];
+        const sm = statusMeta[r.status] || statusMeta['En cours'];
+        return {
+          label:r.label, ref:r.ref+' · '+r.channel, entity:r.entity, channel:r.channel, date:r.date,
+          status:r.status, statusBg:sm.bg, statusFg:sm.fg, statusDot:sm.dot,
+          amount: (r.dir===1 ? '+ ' : '− ') + F(r.amount) + ' F',
+          amountFg: r.dir===1 ? '#0A6F4C' : '#06283A',
+          icon:r.icon,
+          iconBg: r.dir===1 ? '#E4F6EE' : '#F2F8FC',
+          iconFg: r.dir===1 ? '#0A6F4C' : '#0079AD',
+          bg: on ? '#F4FAFD' : (zebra && i%2===1 ? '#FCFDFE' : '#fff'),
+          checkBg: on ? '#009FE3' : '#fff',
+          checkBorder: on ? '#009FE3' : '#CFDBE4',
+          checkIcon: on ? 'check' : '',
+          toggle: ()=>this.setState(s=>({sel:Object.assign({},s.sel,{[r.ref]:!s.sel[r.ref]})}))
+        };
+      }),
+      isEmpty: all.length===0,
+      allBg: allOn ? '#009FE3' : '#fff',
+      allBorder: allOn ? '#009FE3' : '#CFDBE4',
+      allIcon: allOn ? 'check' : '',
+      toggleAll: ()=>{
+        const next = Object.assign({}, this.state.sel);
+        slice.forEach(r=>{ next[r.ref] = !allOn; });
+        this.setState({sel:next});
+      },
+      hasSelection: selIds.length>0,
+      selectionLabel: selIds.length + (selIds.length>1 ? ' opérations sélectionnées' : ' opération sélectionnée'),
+      clearSelection: ()=>this.setState({sel:{}}),
+      pageLabel: 'Page ' + page + ' sur ' + pageCount + ' · ' + slice.length + ' lignes affichées',
+      pages: Array.from({length:pageCount},(_,i)=>i+1).map(n=>({
+        label:String(n),
+        bg: n===page ? '#EAF5FB' : '#fff',
+        fg: n===page ? '#00567F' : '#4A5A66',
+        border: n===page ? '#009FE3' : '#E3EDF4',
+        pick: ()=>this.setState({page:n})
+      })),
+      prevPage: ()=>this.setState(s=>({page:Math.max(1,s.page-1)})),
+      nextPage: ()=>this.setState(s=>({page:Math.min(pageCount,s.page+1)}))
+    };
+  }
+}
+</script>
+</body>
+</html>

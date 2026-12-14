@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet"><style>body{margin:0;background:#F2F8FC}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}.nb::-webkit-scrollbar{width:8px;height:8px}.nb::-webkit-scrollbar-thumb{background:#D3DFE7;border-radius:4px}a{color:#0079AD}a:hover{color:#00567F}input,textarea,select{font-family:inherit}@keyframes shimmer{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}</style></helmet>
+
+<div style="font-family:Manrope,system-ui,sans-serif;color:#06283A;background:#F2F8FC;min-height:100vh;padding:26px 24px 60px">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px">
+
+  <div>
+    <div style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0079AD">Bibliothèque · Web corporate</div>
+    <div style="font-size:24px;font-weight:800;letter-spacing:-0.025em;margin-top:4px">Formulaires, recherche et composants d'interface</div>
+    <div style="font-size:13px;font-weight:600;color:#7C8B96;margin-top:4px;max-width:620px;text-wrap:pretty">Éléments réutilisables pour les écrans marchand, agent et backoffice. Rayon de 12 à 16 px, champs de 50 px, cibles tactiles de 44 px minimum.</div>
+  </div>
+
+  <!-- BOUTONS -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+    <div style="display:flex;align-items:center;gap:9px">
+      <span class="ms" style="font-size:19px;color:#0079AD">smart_button</span>
+      <div style="font-size:14.5px;font-weight:800">Boutons &amp; actions</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:15px">
+      <div role="button" style="height:48px;padding:0 20px;border-radius:13px;background:#009FE3;color:#06283A;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;cursor:pointer" style-active="opacity:.88"><span class="ms" style="font-size:19px">bolt</span>Action principale</div>
+      <div role="button" style="height:48px;padding:0 20px;border-radius:13px;background:#06283A;color:#fff;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;cursor:pointer" style-active="opacity:.88">Action sombre</div>
+      <div role="button" style="height:48px;padding:0 20px;border-radius:13px;background:#fff;border:1.5px solid #E3EDF4;color:#0079AD;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;cursor:pointer" style-hover="background:#F2F8FC">Secondaire</div>
+      <div role="button" style="height:48px;padding:0 16px;border-radius:13px;color:#0079AD;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer" style-hover="background:#F2F8FC">Discret</div>
+      <div role="button" style="height:48px;padding:0 20px;border-radius:13px;background:#FDE9E9;color:#8C2020;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;cursor:pointer" style-hover="background:#FBDDDD"><span class="ms" style="font-size:19px">block</span>Bloquer</div>
+      <div style="height:48px;padding:0 20px;border-radius:13px;background:#EFF3F6;color:#A9B7C1;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800">Désactivé</div>
+      <div role="button" style="width:48px;height:48px;border-radius:13px;background:#fff;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F2F8FC"><span class="ms" style="font-size:21px;color:#0079AD">refresh</span></div>
+      <div role="button" style="height:48px;padding:0 20px;border-radius:13px;background:#FFDD00;color:#06283A;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;cursor:pointer" style-active="opacity:.88"><span class="ms" style="font-size:19px">verified</span>Valider</div>
+    </div>
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid #EEF4F8">
+      <span class="ms" style="font-size:19px;color:#0079AD">edit_note</span>
+      <div style="font-size:14.5px;font-weight:800">Formulaire — nouveau bénéficiaire</div>
+      <div style="margin-left:auto;font-size:11.5px;font-weight:800;color:#7C8B96">Étape 2 / 3</div>
+    </div>
+
+    <div style="display:flex;gap:10px;padding:16px 18px 0">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div style="flex:1;min-width:0">
+          <div style="height:4px;border-radius:99px;background:{{ s.bar }}"></div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:9px">
+            <div style="width:22px;height:22px;flex:none;border-radius:99px;background:{{ s.dotBg }};color:{{ s.dotFg }};display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800">{{ s.num }}</div>
+            <div style="font-size:12px;font-weight:800;color:{{ s.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.label }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:18px">
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Raison sociale</div>
+        <div style="height:50px;border-radius:13px;border:1.5px solid #E3EDF4;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px" style-hover="border-color:#CFDBE4">
+          <span class="ms" style="font-size:19px;color:#8B9BA7">business</span>
+          <input value="{{ nom }}" onChange="{{ setNom }}" placeholder="Ex. SOTRACO SA" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;font-weight:700;color:#06283A;min-width:0">
+        </div>
+        <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:6px">Nom tel qu'il figure au RCCM.</div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Téléphone</div>
+        <div style="height:50px;border-radius:13px;border:1.5px solid #009FE3;background:#fff;display:flex;align-items:center;padding:0 14px 0 0;gap:0">
+          <div style="height:100%;display:flex;align-items:center;gap:7px;padding:0 12px;border-right:1.5px solid #E3EDF4;font-size:14px;font-weight:800;color:#4A5A66">+226<span class="ms" style="font-size:17px;color:#8B9BA7">expand_more</span></div>
+          <input value="{{ tel }}" onChange="{{ setTel }}" placeholder="70 00 00 00" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;font-weight:700;color:#06283A;min-width:0;padding-left:12px">
+          <span class="ms" style="font-size:19px;color:#0E8F63">check_circle</span>
+        </div>
+        <div style="font-size:11.5px;font-weight:700;color:#0A6F4C;margin-top:6px">Numéro vérifié par SMS.</div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">IBAN / numéro de compte</div>
+        <div style="height:50px;border-radius:13px;border:1.5px solid #D24545;background:#FFFBFB;display:flex;align-items:center;gap:10px;padding:0 14px">
+          <span class="ms" style="font-size:19px;color:#D24545">account_balance</span>
+          <input value="{{ iban }}" onChange="{{ setIban }}" placeholder="BF00 0000 0000" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;font-weight:700;color:#06283A;min-width:0">
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#8C2020;margin-top:6px"><span class="ms" style="font-size:15px">error</span>Clé IBAN invalide : 28 caractères attendus.</div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Pays</div>
+        <div onClick="{{ toggleSelect }}" role="button" style="height:50px;border-radius:13px;border:1.5px solid #E3EDF4;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;cursor:pointer">
+          <span class="ms" style="font-size:19px;color:#8B9BA7">public</span>
+          <div style="flex:1;font-size:14px;font-weight:700;min-width:0">{{ pays }}</div>
+          <span class="ms" style="font-size:19px;color:#8B9BA7">{{ selectChev }}</span>
+        </div>
+        <sc-if value="{{ selectOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:6px;border:1.5px solid #E3EDF4;border-radius:13px;background:#fff;overflow:hidden">
+            <sc-for list="{{ paysOptions }}" as="o" hint-placeholder-count="4">
+              <div onClick="{{ o.pick }}" role="button" style="display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;font-size:13.5px;font-weight:{{ o.weight }};cursor:pointer;background:{{ o.bg }};border-bottom:1px solid #F3F7FA" style-hover="background:#F8FBFD">
+                <span class="ms" style="font-size:18px;color:#009FE3;opacity:{{ o.checkOpacity }}">check</span>{{ o.label }}
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Montant autorisé</div>
+        <div style="height:50px;border-radius:13px;border:1.5px solid #E3EDF4;background:#fff;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px">
+          <input value="{{ montant }}" onChange="{{ setMontant }}" placeholder="0" style="flex:1;border:none;outline:none;background:transparent;font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#06283A;min-width:0;font-variant-numeric:tabular-nums">
+          <div style="height:38px;padding:0 12px;border-radius:10px;background:#F2F8FC;display:flex;align-items:center;font-size:13px;font-weight:800;color:#4A5A66">XOF</div>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap">
+          <sc-for list="{{ quickAmounts }}" as="q" hint-placeholder-count="3">
+            <div onClick="{{ q.pick }}" role="button" style="height:32px;padding:0 11px;border-radius:99px;border:1.5px solid #E3EDF4;display:flex;align-items:center;font-size:12px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="background:#F2F8FC">{{ q.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Code de validation</div>
+        <div style="display:flex;gap:8px">
+          <sc-for list="{{ otp }}" as="o" hint-placeholder-count="5">
+            <div style="flex:1;height:50px;min-width:0;border-radius:13px;border:1.5px solid {{ o.border }};background:{{ o.bg }};display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800">{{ o.value }}</div>
+          </sc-for>
+        </div>
+        <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:6px">Nouveau code dans 00:42.</div>
+      </div>
+
+      <div style="grid-column:1/-1">
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Justificatif</div>
+        <div role="button" style="border:1.5px dashed #C3D6E3;border-radius:14px;background:#F8FBFD;padding:20px;display:flex;align-items:center;gap:13px;cursor:pointer" style-hover="border-color:#009FE3;background:#F2F8FC">
+          <div style="width:44px;height:44px;flex:none;border-radius:13px;background:#EAF5FB;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:22px;color:#0079AD">upload_file</span></div>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:800">Déposer le RCCM ou l'attestation bancaire</div>
+            <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px">PDF, JPG ou PNG · 8 Mo maximum</div>
+          </div>
+          <div style="margin-left:auto;height:38px;padding:0 14px;border-radius:11px;background:#fff;border:1.5px solid #E3EDF4;display:flex;align-items:center;font-size:12.5px;font-weight:800;color:#0079AD;flex:none">Parcourir</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:11px;margin-top:9px;padding:11px 13px;border:1px solid #E3EDF4;border-radius:13px">
+          <span class="ms" style="font-size:20px;color:#D24545">picture_as_pdf</span>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">rccm-sotraco-2026.pdf</div>
+            <div style="height:4px;border-radius:99px;background:#EEF4F8;margin-top:6px"><div style="width:68%;height:4px;border-radius:99px;background:#009FE3"></div></div>
+          </div>
+          <div style="font-size:11.5px;font-weight:800;color:#7C8B96;flex:none">68 %</div>
+          <span class="ms" style="font-size:19px;color:#B4C3CD;cursor:pointer">close</span>
+        </div>
+      </div>
+
+      <div style="grid-column:1/-1">
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Motif du paiement</div>
+        <textarea value="{{ motif }}" onChange="{{ setMotif }}" placeholder="Visible par le bénéficiaire sur son relevé" style="width:100%;box-sizing:border-box;min-height:88px;resize:vertical;border-radius:13px;border:1.5px solid #E3EDF4;padding:13px 14px;font-size:13.5px;font-weight:600;color:#06283A;outline:none"></textarea>
+        <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:6px">{{ motifCount }} / 140 caractères</div>
+      </div>
+
+      <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+        <div>
+          <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Type de bénéficiaire</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ radios }}" as="r" hint-placeholder-count="3">
+              <div onClick="{{ r.pick }}" role="button" style="display:flex;align-items:center;gap:10px;min-height:46px;padding:0 13px;border-radius:13px;border:1.5px solid {{ r.border }};background:{{ r.bg }};cursor:pointer">
+                <div style="width:18px;height:18px;flex:none;border-radius:99px;border:2px solid {{ r.dotBorder }};display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:99px;background:{{ r.dot }}"></div></div>
+                <div style="font-size:13.5px;font-weight:800">{{ r.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Options</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="2">
+              <div onClick="{{ t.flip }}" role="button" style="display:flex;align-items:center;gap:12px;min-height:46px;padding:0 13px;border-radius:13px;border:1.5px solid #E3EDF4;cursor:pointer">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:13px;font-weight:800">{{ t.label }}</div>
+                  <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:1px">{{ t.hint }}</div>
+                </div>
+                <div style="width:44px;height:26px;flex:none;border-radius:99px;background:{{ t.trackBg }};padding:3px;box-sizing:border-box;display:flex;justify-content:{{ t.justify }}"><div style="width:20px;height:20px;border-radius:99px;background:#fff"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid #EEF4F8;background:#F8FBFD">
+      <div role="button" style="height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #E3EDF4;background:#fff;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#0079AD;cursor:pointer"><span class="ms" style="font-size:18px">arrow_back</span>Retour</div>
+      <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+        <div role="button" style="height:46px;padding:0 16px;border-radius:12px;display:flex;align-items:center;font-size:13.5px;font-weight:800;color:#7C8B96;cursor:pointer">Enregistrer le brouillon</div>
+        <div role="button" style="height:46px;padding:0 20px;border-radius:12px;background:#009FE3;color:#06283A;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer" style-active="opacity:.88">Continuer<span class="ms" style="font-size:18px">arrow_forward</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECHERCHE AVANCÉE -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid #EEF4F8">
+      <span class="ms" style="font-size:19px;color:#0079AD">manage_search</span>
+      <div style="font-size:14.5px;font-weight:800">Recherche avancée</div>
+      <div onClick="{{ toggleAdv }}" role="button" style="margin-left:auto;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer;display:flex;align-items:center;gap:6px">{{ advLabel }}<span class="ms" style="font-size:18px">{{ advChev }}</span></div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding:16px 18px">
+      <div style="flex:1;min-width:240px;height:50px;border-radius:13px;border:1.5px solid #009FE3;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px">
+        <span class="ms" style="font-size:20px;color:#0079AD">search</span>
+        <input value="{{ search }}" onChange="{{ setSearch }}" placeholder="Libellé, référence, bénéficiaire, numéro de compte…" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;font-weight:700;color:#06283A;min-width:0">
+        <div onClick="{{ clearSearch }}" role="button" style="width:26px;height:26px;border-radius:8px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;visibility:{{ clearVis }}"><span class="ms" style="font-size:17px;color:#7C8B96">close</span></div>
+      </div>
+      <div role="button" style="height:50px;padding:0 20px;border-radius:13px;background:#009FE3;color:#06283A;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer;flex:none" style-active="opacity:.88">Rechercher</div>
+    </div>
+
+    <sc-if value="{{ advOpen }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Période</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px">
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="4">
+            <div onClick="{{ p.pick }}" role="button" style="height:34px;padding:0 12px;border-radius:99px;display:flex;align-items:center;font-size:12px;font-weight:800;cursor:pointer;background:{{ p.bg }};color:{{ p.fg }};border:1.5px solid {{ p.border }}">{{ p.label }}</div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+          <div style="min-width:0;height:46px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;padding:0 12px"><span class="ms" style="font-size:18px;color:#8B9BA7">event</span><div style="font-size:13px;font-weight:700">01/09/2026</div></div>
+          <div style="min-width:0;height:46px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;padding:0 12px"><span class="ms" style="font-size:18px;color:#8B9BA7">event</span><div style="font-size:13px;font-weight:700">20/09/2026</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Montant (XOF)</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+          <div style="min-width:0;height:46px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;padding:0 12px;gap:8px"><div style="font-size:11px;font-weight:800;color:#8B9BA7;flex:none">MIN</div><input value="{{ minAmount }}" onChange="{{ setMinAmount }}" placeholder="0" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;font-weight:800;min-width:0;width:100%;color:#06283A"></div>
+          <div style="min-width:0;height:46px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;padding:0 12px;gap:8px"><div style="font-size:11px;font-weight:800;color:#8B9BA7;flex:none">MAX</div><input value="{{ maxAmount }}" onChange="{{ setMaxAmount }}" placeholder="5 000 000" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;font-weight:800;min-width:0;width:100%;color:#06283A"></div>
+        </div>
+        <div style="margin-top:14px;height:4px;border-radius:99px;background:#EEF4F8;position:relative">
+          <div style="position:absolute;left:12%;right:38%;height:4px;border-radius:99px;background:#009FE3"></div>
+          <div style="position:absolute;left:12%;top:-6px;width:16px;height:16px;border-radius:99px;background:#fff;border:3px solid #009FE3;margin-left:-8px"></div>
+          <div style="position:absolute;left:62%;top:-6px;width:16px;height:16px;border-radius:99px;background:#fff;border:3px solid #009FE3;margin-left:-8px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Entités (multi-sélection)</div>
+        <div style="border:1.5px solid #E3EDF4;border-radius:13px;padding:9px;display:flex;flex-wrap:wrap;gap:7px;min-height:46px;box-sizing:border-box">
+          <sc-for list="{{ entityChips }}" as="c" hint-placeholder-count="3">
+            <div onClick="{{ c.remove }}" role="button" style="height:30px;padding:0 6px 0 11px;border-radius:99px;background:#EAF5FB;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#00567F;cursor:pointer">{{ c.label }}<span class="ms" style="font-size:16px;color:#6FA6C4">close</span></div>
+          </sc-for>
+          <div style="height:30px;padding:0 10px;border-radius:99px;border:1.5px dashed #C3D6E3;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#0079AD;cursor:pointer"><span class="ms" style="font-size:16px">add</span>Ajouter</div>
+        </div>
+        <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:6px">Laisser vide pour interroger tout le groupe.</div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Statut &amp; canal</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px">
+          <sc-for list="{{ statusFilters }}" as="s" hint-placeholder-count="6">
+            <div onClick="{{ s.flip }}" role="button" style="height:34px;padding:0 11px;border-radius:99px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;cursor:pointer;background:{{ s.bg }};color:{{ s.fg }};border:1.5px solid {{ s.border }}"><span class="ms" style="font-size:16px;opacity:{{ s.iconOpacity }}">check</span>{{ s.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #EEF4F8;margin-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;padding-top:14px">
+          <span class="ms" style="font-size:18px;color:#0079AD">bookmark</span>
+          <div style="font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer">Enregistrer cette recherche</div>
+        </div>
+        <div style="display:flex;gap:9px;margin-left:auto;padding-top:14px;flex-wrap:wrap">
+          <div onClick="{{ resetFilters }}" role="button" style="height:44px;padding:0 15px;border-radius:12px;display:flex;align-items:center;font-size:13px;font-weight:800;color:#7C8B96;cursor:pointer">Réinitialiser</div>
+          <div role="button" style="height:44px;padding:0 18px;border-radius:12px;background:#06283A;color:#fff;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;cursor:pointer">{{ resultLabel }}</div>
+        </div>
+      </div>
+
+    </div>
+    </sc-if>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;background:#F8FBFD;border-top:1px solid #EEF4F8">
+      <div style="font-size:11.5px;font-weight:800;color:#8B9BA7;text-transform:uppercase;letter-spacing:0.07em">Filtres actifs</div>
+      <sc-for list="{{ activeChips }}" as="c" hint-placeholder-count="3">
+        <div style="height:28px;padding:0 10px;border-radius:99px;background:#fff;border:1px solid #E3EDF4;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#4A5A66">{{ c.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+      <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">campaign</span><div style="font-size:14.5px;font-weight:800">Messages système</div></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:15px">
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4">
+          <div style="display:flex;gap:11px;padding:13px;border-radius:14px;background:{{ a.bg }};border-left:3px solid {{ a.accent }}">
+            <span class="ms" style="font-size:20px;color:{{ a.accent }};flex:none">{{ a.icon }}</span>
+            <div style="min-width:0">
+              <div style="font-size:13px;font-weight:800;color:{{ a.fg }}">{{ a.title }}</div>
+              <div style="font-size:12px;font-weight:600;color:{{ a.fg }};opacity:.85;margin-top:3px;text-wrap:pretty">{{ a.body }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+      <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">label</span><div style="font-size:14.5px;font-weight:800">Statuts, badges &amp; avatars</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:15px">
+        <sc-for list="{{ badges }}" as="b" hint-placeholder-count="6">
+          <div style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;background:{{ b.bg }}">
+            <div style="width:6px;height:6px;border-radius:99px;background:{{ b.dot }}"></div>
+            <div style="font-size:11.5px;font-weight:800;color:{{ b.fg }}">{{ b.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <sc-for list="{{ avatars }}" as="a" hint-placeholder-count="4">
+          <div style="width:40px;height:40px;border-radius:99px;background:{{ a.bg }};color:{{ a.fg }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800">{{ a.initials }}</div>
+        </sc-for>
+        <div style="width:40px;height:40px;border-radius:99px;background:#F2F8FC;color:#7C8B96;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800">+6</div>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid #EEF4F8;padding-top:14px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:12px;font-weight:800">Plafond mensuel consommé</div><div style="font-size:12px;font-weight:800;color:#7C8B96">3,4 M / 5 M</div></div>
+        <div style="height:8px;border-radius:99px;background:#EEF4F8;margin-top:8px"><div style="width:68%;height:8px;border-radius:99px;background:#009FE3"></div></div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+      <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">hourglass_top</span><div style="font-size:14.5px;font-weight:800">États de chargement &amp; vides</div></div>
+      <div style="margin-top:15px;display:flex;flex-direction:column;gap:9px">
+        <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:11px;animation:shimmer 1.6s ease-in-out infinite">
+            <div style="width:36px;height:36px;border-radius:11px;background:#EEF4F8;flex:none"></div>
+            <div style="flex:1;min-width:0">
+              <div style="height:10px;border-radius:99px;background:#EEF4F8;width:{{ s.w1 }}"></div>
+              <div style="height:8px;border-radius:99px;background:#F3F7FA;width:{{ s.w2 }};margin-top:7px"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;border:1.5px dashed #DCE7EE;border-radius:14px;padding:22px;text-align:center">
+        <span class="ms" style="font-size:30px;color:#C3D2DC">inbox</span>
+        <div style="font-size:13.5px;font-weight:800;margin-top:8px">Aucun bénéficiaire enregistré</div>
+        <div style="font-size:12px;font-weight:600;color:#7C8B96;margin-top:3px">Ajoutez un fournisseur pour lancer vos premiers virements.</div>
+        <div role="button" style="display:inline-flex;height:42px;padding:0 16px;border-radius:12px;background:#009FE3;color:#06283A;align-items:center;gap:8px;font-size:13px;font-weight:800;cursor:pointer;margin-top:13px"><span class="ms" style="font-size:18px">add</span>Ajouter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+    <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">tab</span><div style="font-size:14.5px;font-weight:800">Navigation</div></div>
+
+    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;font-weight:700;color:#7C8B96">
+      <div style="cursor:pointer;color:#0079AD;font-weight:800">Tableau de bord</div><span class="ms" style="font-size:16px">chevron_right</span>
+      <div style="cursor:pointer;color:#0079AD;font-weight:800">Structure</div><span class="ms" style="font-size:16px">chevron_right</span>
+      <div>WK Distribution</div>
+    </div>
+
+    <div style="display:flex;gap:2px;margin-top:16px;border-bottom:1.5px solid #EEF4F8;overflow-x:auto" class="nb">
+      <sc-for list="{{ navTabs }}" as="t" hint-placeholder-count="4">
+        <div onClick="{{ t.pick }}" role="button" style="padding:12px 15px;font-size:13.5px;font-weight:800;white-space:nowrap;cursor:pointer;color:{{ t.fg }};border-bottom:2.5px solid {{ t.underline }};margin-bottom:-1.5px">{{ t.label }}</div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+      <div style="display:flex;padding:4px;border-radius:12px;background:#F2F8FC;gap:2px">
+        <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
+          <div onClick="{{ s.pick }}" role="button" style="height:36px;padding:0 14px;border-radius:9px;display:flex;align-items:center;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;margin-left:auto">
+        <div style="width:36px;height:36px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:19px;color:#0079AD">chevron_left</span></div>
+        <div style="min-width:36px;height:36px;padding:0 10px;border-radius:11px;background:#EAF5FB;border:1.5px solid #009FE3;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00567F">1</div>
+        <div style="min-width:36px;height:36px;padding:0 10px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#4A5A66;cursor:pointer">2</div>
+        <div style="min-width:36px;height:36px;padding:0 10px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#4A5A66;cursor:pointer">3</div>
+        <div style="width:36px;height:36px;border-radius:11px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:19px;color:#0079AD">chevron_right</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCORDEONS -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid #EEF4F8">
+      <span class="ms" style="font-size:19px;color:#0079AD">expand_circle_down</span>
+      <div style="font-size:14.5px;font-weight:800">Accordéons</div>
+      <div onClick="{{ toggleAllAcc }}" role="button" style="margin-left:auto;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer">{{ accAllLabel }}</div>
+    </div>
+    <sc-for list="{{ accordions }}" as="a" hint-placeholder-count="4">
+      <div style="border-bottom:1px solid #F3F7FA;background:{{ a.bg }}">
+        <div onClick="{{ a.flip }}" role="button" style="display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 18px;cursor:pointer" style-hover="background:#F8FBFD">
+          <div style="width:34px;height:34px;flex:none;border-radius:11px;background:{{ a.iconBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:19px;color:{{ a.iconFg }}">{{ a.icon }}</span></div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:13.5px;font-weight:800;letter-spacing:-0.01em">{{ a.title }}</div>
+            <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px">{{ a.meta }}</div>
+          </div>
+          <div style="height:26px;padding:0 10px;border-radius:99px;background:{{ a.tagBg }};color:{{ a.tagFg }};display:flex;align-items:center;font-size:11.5px;font-weight:800;flex:none">{{ a.tag }}</div>
+          <span class="ms" style="font-size:22px;color:#8B9BA7;flex:none">{{ a.chev }}</span>
+        </div>
+        <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:0 18px 18px 64px">
+            <div style="font-size:13px;font-weight:600;color:#4A5A66;text-wrap:pretty">{{ a.body }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:12px">
+              <sc-for list="{{ a.rows }}" as="r" hint-placeholder-count="2">
+                <div style="border:1px solid #E3EDF4;border-radius:12px;padding:10px 13px;min-width:150px">
+                  <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ r.label }}</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px">{{ r.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- MENUS, POPOVERS, TOOLTIPS -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+    <div style="display:flex;align-items:center;gap:9px">
+      <span class="ms" style="font-size:19px;color:#0079AD">more_horiz</span>
+      <div style="font-size:14.5px;font-weight:800">Menus, popovers &amp; infobulles</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:16px;align-items:start">
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Menu contextuel</div>
+        <div style="width:250px;max-width:100%;border:1px solid #E3EDF4;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(6,40,58,0.10);overflow:hidden">
+          <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="5">
+            <div role="button" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 13px;cursor:pointer;color:{{ m.fg }};border-top:1px solid {{ m.sep }}" style-hover="background:#F8FBFD">
+              <span class="ms" style="font-size:19px;color:{{ m.iconFg }}">{{ m.icon }}</span>
+              <div style="font-size:13px;font-weight:700;flex:1;min-width:0">{{ m.label }}</div>
+              <div style="font-size:11px;font-weight:700;color:#B4C3CD;flex:none">{{ m.shortcut }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Popover d'information</div>
+        <div style="width:290px;max-width:100%;box-sizing:border-box;border:1px solid #E3EDF4;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(6,40,58,0.10);padding:15px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:99px;background:#0079B8;color:#FFDD00;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none">AT</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:800">Aminata Traoré</div>
+              <div style="font-size:11.5px;font-weight:600;color:#7C8B96">Gérante du groupe · 2e signataire</div>
+            </div>
+          </div>
+          <div style="height:1px;background:#EEF4F8;margin:13px 0"></div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#4A5A66"><span class="ms" style="font-size:17px;color:#8B9BA7">call</span>+226 70 24 18 05</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#4A5A66"><span class="ms" style="font-size:17px;color:#8B9BA7">mail</span>a.traore@wend-kuuni.bf</div>
+          </div>
+          <div role="button" style="height:40px;border-radius:11px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer;margin-top:13px">Voir les droits</div>
+          <div style="width:12px;height:12px;background:#fff;border-left:1px solid #E3EDF4;border-top:1px solid #E3EDF4;transform:rotate(45deg);margin:-6px auto -6px 22px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Infobulles</div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;align-items:flex-start">
+            <div style="max-width:230px;background:#06283A;color:#fff;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:600;text-wrap:pretty">Le plafond est hérité de l'entité parente.</div>
+            <div style="width:10px;height:10px;background:#06283A;transform:rotate(45deg);margin:-5px 0 0 18px"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#4A5A66">Plafond mensuel<span class="ms" style="font-size:17px;color:#8B9BA7;cursor:help">help</span></div>
+          <div style="display:flex;align-items:center;gap:9px;background:#FFF9D6;border-radius:11px;padding:10px 12px">
+            <span class="ms" style="font-size:18px;color:#8A6A00">tips_and_updates</span>
+            <div style="font-size:12px;font-weight:700;color:#5E4A00">Astuce : Ctrl + K ouvre la recherche.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Autocomplétion</div>
+        <div style="width:290px;max-width:100%">
+          <div style="height:46px;border-radius:12px;border:1.5px solid #009FE3;display:flex;align-items:center;gap:9px;padding:0 13px">
+            <span class="ms" style="font-size:19px;color:#0079AD">search</span>
+            <div style="flex:1;font-size:13.5px;font-weight:700;min-width:0">sotr</div>
+          </div>
+          <div style="margin-top:6px;border:1px solid #E3EDF4;border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(6,40,58,0.08);overflow:hidden">
+            <div style="padding:9px 13px;font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;background:#F8FBFD">Bénéficiaires</div>
+            <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="3">
+              <div role="button" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 13px;cursor:pointer;background:{{ s.bg }};border-top:1px solid #F3F7FA" style-hover="background:#F8FBFD">
+                <span class="ms" style="font-size:18px;color:#0079AD">{{ s.icon }}</span>
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.label }}</div>
+                  <div style="font-size:11px;font-weight:600;color:#7C8B96">{{ s.meta }}</div>
+                </div>
+                <span class="ms" style="font-size:17px;color:#B4C3CD">north_east</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATE PICKER + TIMELINE -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+      <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">calendar_month</span><div style="font-size:14.5px;font-weight:800">Sélecteur de date</div></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:15px">
+        <div role="button" style="width:34px;height:34px;border-radius:10px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:18px;color:#0079AD">chevron_left</span></div>
+        <div style="flex:1;text-align:center;font-size:13.5px;font-weight:800">Septembre 2026</div>
+        <div role="button" style="width:34px;height:34px;border-radius:10px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:18px;color:#0079AD">chevron_right</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px">
+        <sc-for list="{{ weekDays }}" as="d" hint-placeholder-count="7">
+          <div style="text-align:center;font-size:10.5px;font-weight:800;color:#8B9BA7;text-transform:uppercase">{{ d.label }}</div>
+        </sc-for>
+        <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="35">
+          <div onClick="{{ d.pick }}" role="button" style="aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:{{ d.weight }};cursor:pointer;background:{{ d.bg }};color:{{ d.fg }}" style-hover="background:#F2F8FC">{{ d.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:13px;border-top:1px solid #EEF4F8">
+        <div style="font-size:12px;font-weight:700;color:#7C8B96">{{ calRangeLabel }}</div>
+        <div role="button" style="margin-left:auto;height:38px;padding:0 14px;border-radius:11px;background:#009FE3;color:#06283A;display:flex;align-items:center;font-size:12.5px;font-weight:800;cursor:pointer">Appliquer</div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+      <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">timeline</span><div style="font-size:14.5px;font-weight:800">Fil d'activité</div></div>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+          <div style="display:flex;gap:13px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex:none;width:30px">
+              <div style="width:30px;height:30px;border-radius:99px;background:{{ t.dotBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:17px;color:{{ t.dotFg }}">{{ t.icon }}</span></div>
+              <div style="flex:1;width:2px;background:{{ t.line }};margin:4px 0"></div>
+            </div>
+            <div style="min-width:0;padding-bottom:16px;flex:1">
+              <div style="font-size:13px;font-weight:800">{{ t.title }}</div>
+              <div style="font-size:12px;font-weight:600;color:#7C8B96;margin-top:2px;text-wrap:pretty">{{ t.body }}</div>
+              <div style="font-size:11px;font-weight:700;color:#B4C3CD;margin-top:4px">{{ t.time }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div style="background:#fff;border:1px solid #E3EDF4;border-radius:16px;padding:18px">
+    <div style="display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:19px;color:#0079AD">layers</span><div style="font-size:14.5px;font-weight:800">Surcouches</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:15px">
+      <div role="button" onClick="{{ openModal }}" style="height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="border-color:#009FE3"><span class="ms" style="font-size:18px">open_in_full</span>Confirmation</div>
+      <div role="button" onClick="{{ openDrawer }}" style="height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="border-color:#009FE3"><span class="ms" style="font-size:18px">right_panel_open</span>Panneau latéral</div>
+      <div role="button" onClick="{{ openSheet }}" style="height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="border-color:#009FE3"><span class="ms" style="font-size:18px">bottom_panel_open</span>Feuille basse</div>
+      <div role="button" onClick="{{ fireToast }}" style="height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="border-color:#009FE3"><span class="ms" style="font-size:18px">notifications_active</span>Toast</div>
+    </div>
+  </div>
+
+  <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;right:24px;bottom:24px;z-index:70;max-width:360px;background:#06283A;color:#fff;border-radius:15px;padding:14px 15px;display:flex;align-items:flex-start;gap:11px;box-shadow:0 16px 40px rgba(6,40,58,0.28)">
+    <span class="ms" style="font-size:21px;color:#5BD6A0;flex:none">check_circle</span>
+    <div style="min-width:0">
+      <div style="font-size:13.5px;font-weight:800">Bénéficiaire enregistré</div>
+      <div style="font-size:12px;font-weight:600;opacity:.8;margin-top:2px">SOTRACO SA est disponible pour les virements.</div>
+    </div>
+    <div onClick="{{ closeToast }}" role="button" style="font-size:12px;font-weight:800;color:#FFDD00;cursor:pointer;flex:none">Fermer</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDrawer }}" role="button" style="position:fixed;inset:0;background:rgba(6,40,58,0.42);z-index:65;display:flex;justify-content:flex-end">
+    <div onClick="{{ stop }}" style="width:420px;max-width:92%;height:100%;background:#fff;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid #EEF4F8">
+        <div style="min-width:0">
+          <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#0079AD">TX-90411</div>
+          <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-top:3px">Virement fournisseur</div>
+          <div style="font-size:12.5px;font-weight:600;color:#7C8B96;margin-top:2px">SOTRACO SA · 20 sept. 08:02</div>
+        </div>
+        <div onClick="{{ closeDrawer }}" role="button" style="margin-left:auto;width:36px;height:36px;border-radius:11px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none"><span class="ms" style="font-size:20px;color:#7C8B96">close</span></div>
+      </div>
+      <div class="nb" style="flex:1;overflow-y:auto;padding:18px 20px">
+        <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em">− 1 240 000 F</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;background:#E4F6EE;margin-top:8px"><div style="width:6px;height:6px;border-radius:99px;background:#0E8F63"></div><div style="font-size:11.5px;font-weight:800;color:#0A6F4C">Validé</div></div>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:1px">
+          <sc-for list="{{ drawerRows }}" as="d" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F3F7FA">
+              <div style="font-size:12px;font-weight:700;color:#7C8B96;flex:none">{{ d.label }}</div>
+              <div style="margin-left:auto;font-size:13px;font-weight:800;text-align:right">{{ d.value }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 20px;border-top:1px solid #EEF4F8;background:#F8FBFD">
+        <div role="button" style="flex:1;height:48px;border-radius:12px;border:1.5px solid #E3EDF4;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800;color:#0079AD;cursor:pointer"><span class="ms" style="font-size:18px">download</span>Reçu PDF</div>
+        <div role="button" style="flex:1;height:48px;border-radius:12px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800;cursor:pointer"><span class="ms" style="font-size:18px">replay</span>Rejouer</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSheet }}" role="button" style="position:fixed;inset:0;background:rgba(6,40,58,0.42);z-index:64;display:flex;align-items:flex-end;justify-content:center">
+    <div onClick="{{ stop }}" style="width:100%;max-width:560px;background:#fff;border-radius:22px 22px 0 0;padding:18px 20px 22px">
+      <div style="width:44px;height:4px;border-radius:99px;background:#D3DFE7;margin:0 auto 16px"></div>
+      <div style="font-size:17px;font-weight:800;letter-spacing:-0.02em">Exporter la sélection</div>
+      <div style="font-size:12.5px;font-weight:600;color:#7C8B96;margin-top:3px">12 opérations · période du 01 au 20 septembre</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:16px">
+        <sc-for list="{{ exportOptions }}" as="e" hint-placeholder-count="3">
+          <div role="button" style="border:1.5px solid #E3EDF4;border-radius:13px;padding:13px;cursor:pointer;min-height:44px" style-hover="border-color:#009FE3;background:#F8FBFD">
+            <span class="ms" style="font-size:20px;color:#0079AD">{{ e.icon }}</span>
+            <div style="font-size:13px;font-weight:800;margin-top:7px">{{ e.label }}</div>
+            <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px">{{ e.meta }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div onClick="{{ closeSheet }}" role="button" style="height:50px;border-radius:13px;background:#06283A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;cursor:pointer;margin-top:16px">Fermer</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div role="button" onClick="{{ openModal }}" style="align-self:flex-start;height:46px;padding:0 18px;border-radius:12px;background:#fff;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="background:#fff;border-color:#009FE3"><span class="ms" style="font-size:19px">open_in_full</span>Voir la boîte de dialogue de confirmation</div>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(6,40,58,0.42);display:flex;align-items:center;justify-content:center;padding:24px;z-index:60">
+    <div style="width:100%;max-width:430px;background:#fff;border-radius:20px;padding:22px">
+      <div style="width:50px;height:50px;border-radius:15px;background:#FFF4CC;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:26px;color:#8A6A00">priority_high</span></div>
+      <div style="font-size:18.5px;font-weight:800;letter-spacing:-0.02em;margin-top:14px">Confirmer le virement ?</div>
+      <div style="font-size:13px;font-weight:600;color:#4A5A66;margin-top:6px;text-wrap:pretty">1 240 000 F seront débités du compte principal WK Distribution vers SOTRACO SA. L'opération est irréversible après validation du second signataire.</div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <div onClick="{{ closeModal }}" role="button" style="flex:1;height:50px;border-radius:13px;border:1.5px solid #E3EDF4;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#4A5A66;cursor:pointer">Annuler</div>
+        <div onClick="{{ closeModal }}" role="button" style="flex:1;height:50px;border-radius:13px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer" style-active="opacity:.88"><span class="ms" style="font-size:19px">check</span>Confirmer</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:1400}}">
+class Component extends DCLogic {
+  state = {
+    nom:'SOTRACO SA', tel:'70 24 18 05', iban:'BF00 4471', pays:'Burkina Faso',
+    montant:'1 240 000', motif:'Règlement facture transport septembre',
+    selectOpen:false, radio:'Fournisseur',
+    toggles:{recurrent:true, notif:false},
+    search:'virement', advOpen:true, period:'Ce mois',
+    minAmount:'50 000', maxAmount:'2 000 000',
+    entities:['Wend-Kuuni Holding','WK Distribution','Ouaga 2000'],
+    statuses:{'Validé':true,'À valider':true,'En cours':false,'Rejeté':false,'QR marchand':false,'TPE':false},
+    navTab:'Comptes', segment:'Liste', modalOpen:false,
+    acc:{a1:true,a2:false,a3:false,a4:false},
+    drawerOpen:false, sheetOpen:false, toastOpen:false, calDay:12
+  };
+
+  flipAcc(k){ this.setState(s=>({acc:Object.assign({},s.acc,{[k]:!s.acc[k]})})); }
+
+  renderVals(){
+    const pill=(on)=>({bg:on?'#06283A':'#fff',fg:on?'#fff':'#4A5A66',border:on?'#06283A':'#E3EDF4'});
+    const otpDigits=['4','7','1','','',''];
+    const nActive = Object.keys(this.state.statuses).filter(k=>this.state.statuses[k]).length + this.state.entities.length + 1;
+
+    return {
+      steps:[['1','Identité',true],['2','Coordonnées bancaires',true],['3','Validation',false]].map(s=>({
+        num:s[0], label:s[1],
+        bar: s[2] ? '#009FE3' : '#EEF4F8',
+        dotBg: s[2] ? '#009FE3' : '#F2F8FC',
+        dotFg: s[2] ? '#06283A' : '#8B9BA7',
+        fg: s[2] ? '#06283A' : '#8B9BA7'
+      })),
+
+      nom:this.state.nom, setNom:e=>this.setState({nom:e.target.value}),
+      tel:this.state.tel, setTel:e=>this.setState({tel:e.target.value}),
+      iban:this.state.iban, setIban:e=>this.setState({iban:e.target.value}),
+      montant:this.state.montant, setMontant:e=>this.setState({montant:e.target.value}),
+      motif:this.state.motif, setMotif:e=>this.setState({motif:e.target.value}),
+      motifCount:String(this.state.motif.length),
+
+      pays:this.state.pays, selectOpen:this.state.selectOpen,
+      selectChev:this.state.selectOpen?'expand_less':'expand_more',
+      toggleSelect:()=>this.setState(s=>({selectOpen:!s.selectOpen})),
+      paysOptions:['Burkina Faso','Côte d\u2019Ivoire','Mali','Sénégal','Togo'].map(p=>({
+        label:p, weight:this.state.pays===p?800:600,
+        bg:this.state.pays===p?'#F4FAFD':'#fff',
+        checkOpacity:this.state.pays===p?'1':'0',
+        pick:()=>this.setState({pays:p,selectOpen:false})
+      })),
+
+      quickAmounts:['+ 100 000','+ 500 000','Plafond max'].map(q=>({label:q,pick:()=>{}})),
+
+      otp: otpDigits.map((d,i)=>({
+        value:d,
+        border: d ? '#009FE3' : (i===3 ? '#009FE3' : '#E3EDF4'),
+        bg: d ? '#F4FAFD' : '#fff'
+      })),
+
+      radios:['Fournisseur','Salarié','Partenaire'].map(r=>{
+        const on=this.state.radio===r;
+        return {label:r, border:on?'#009FE3':'#E3EDF4', bg:on?'#F4FAFD':'#fff',
+          dotBorder:on?'#009FE3':'#CFDBE4', dot:on?'#009FE3':'transparent',
+          pick:()=>this.setState({radio:r})};
+      }),
+
+      toggles:[
+        {key:'recurrent',label:'Virement récurrent',hint:'Le 5 de chaque mois'},
+        {key:'notif',label:'Notifier le bénéficiaire',hint:'SMS à chaque paiement'}
+      ].map(t=>{
+        const on=this.state.toggles[t.key];
+        return {label:t.label, hint:t.hint,
+          trackBg:on?'#009FE3':'#D3DFE7', justify:on?'flex-end':'flex-start',
+          flip:()=>this.setState(s=>({toggles:Object.assign({},s.toggles,{[t.key]:!s.toggles[t.key]})}))};
+      }),
+
+      search:this.state.search, setSearch:e=>this.setState({search:e.target.value}),
+      clearSearch:()=>this.setState({search:''}),
+      clearVis:this.state.search?'visible':'hidden',
+      advOpen:this.state.advOpen,
+      advLabel:this.state.advOpen?'Masquer les critères':'Afficher les critères',
+      advChev:this.state.advOpen?'expand_less':'expand_more',
+      toggleAdv:()=>this.setState(s=>({advOpen:!s.advOpen})),
+
+      periods:['Aujourd\u2019hui','7 jours','Ce mois','Personnalisé'].map(p=>Object.assign({label:p,pick:()=>this.setState({period:p})},pill(this.state.period===p))),
+      minAmount:this.state.minAmount, setMinAmount:e=>this.setState({minAmount:e.target.value}),
+      maxAmount:this.state.maxAmount, setMaxAmount:e=>this.setState({maxAmount:e.target.value}),
+      entityChips:this.state.entities.map(e=>({label:e,remove:()=>this.setState(s=>({entities:s.entities.filter(x=>x!==e)}))})),
+      statusFilters:Object.keys(this.state.statuses).map(k=>{
+        const on=this.state.statuses[k];
+        return Object.assign({label:k, iconOpacity:on?'1':'0.25',
+          flip:()=>this.setState(s=>({statuses:Object.assign({},s.statuses,{[k]:!s.statuses[k]})}))}, pill(on));
+      }),
+      resetFilters:()=>this.setState({period:'Ce mois',minAmount:'',maxAmount:'',entities:[],statuses:{'Validé':false,'À valider':false,'En cours':false,'Rejeté':false,'QR marchand':false,'TPE':false}}),
+      resultLabel:'Afficher 128 résultats',
+      activeChips:[{label:'Période : '+this.state.period}].concat(
+        this.state.entities.slice(0,2).map(e=>({label:'Entité : '+e})),
+        [{label:nActive+' critères'}]),
+
+      alerts:[
+        {icon:'check_circle',title:'Virement exécuté',body:'La référence TX-90411 est disponible dans l\u2019historique.',bg:'#E4F6EE',fg:'#0A5B40',accent:'#0E8F63'},
+        {icon:'info',title:'Relevé mensuel disponible',body:'Le relevé d\u2019août est téléchargeable en PDF et CSV.',bg:'#EAF5FB',fg:'#00567F',accent:'#009FE3'},
+        {icon:'warning',title:'2 pièces justificatives manquantes',body:'La conformité demande le RCCM à jour avant le 30 septembre.',bg:'#FFF4CC',fg:'#6B5200',accent:'#C99700'},
+        {icon:'error',title:'Prélèvement rejeté',body:'Provision insuffisante sur le compte frais logistiques.',bg:'#FDE9E9',fg:'#8C2020',accent:'#D24545'}
+      ],
+      badges:[
+        {label:'Validé',bg:'#E4F6EE',fg:'#0A6F4C',dot:'#0E8F63'},
+        {label:'À valider',bg:'#FFF4CC',fg:'#6B5200',dot:'#C99700'},
+        {label:'En cours',bg:'#EAF5FB',fg:'#00567F',dot:'#009FE3'},
+        {label:'Rejeté',bg:'#FDE9E9',fg:'#8C2020',dot:'#D24545'},
+        {label:'Brouillon',bg:'#F2F8FC',fg:'#4A5A66',dot:'#8B9BA7'},
+        {label:'Prioritaire',bg:'#FFF9D6',fg:'#5E4A00',dot:'#FFDD00'}
+      ],
+      avatars:[
+        {initials:'AT',bg:'#0079B8',fg:'#FFDD00'},
+        {initials:'SO',bg:'#EAF5FB',fg:'#00567F'},
+        {initials:'RK',bg:'#FFF4CC',fg:'#6B5200'},
+        {initials:'FD',bg:'#E4F6EE',fg:'#0A6F4C'}
+      ],
+      skeletons:[{w1:'62%',w2:'38%'},{w1:'48%',w2:'54%'},{w1:'70%',w2:'30%'}],
+
+      navTabs:['Comptes','Opérations','Mandataires','Documents'].map(t=>({
+        label:t,
+        fg:this.state.navTab===t?'#06283A':'#8B9BA7',
+        underline:this.state.navTab===t?'#009FE3':'transparent',
+        pick:()=>this.setState({navTab:t})
+      })),
+      segments:['Liste','Arborescence','Carte'].map(s=>({
+        label:s,
+        bg:this.state.segment===s?'#fff':'transparent',
+        fg:this.state.segment===s?'#06283A':'#7C8B96',
+        pick:()=>this.setState({segment:s})
+      })),
+
+      modalOpen:this.state.modalOpen,
+      openModal:()=>this.setState({modalOpen:true}),
+      closeModal:()=>this.setState({modalOpen:false}),
+
+      accordions:[
+        {k:'a1',icon:'account_balance',iconBg:'#EAF5FB',iconFg:'#0079AD',title:'Coordonnées bancaires',meta:'IBAN, banque teneuse, devise',tag:'Complet',tagBg:'#E4F6EE',tagFg:'#0A6F4C',
+         body:'Compte principal domicilié à Ouagadougou. Toute modification déclenche une revalidation par le second signataire.',
+         rows:[{label:'IBAN',value:'BF00 4471 1100'},{label:'Banque',value:'UBA Burkina'},{label:'Devise',value:'XOF'}]},
+        {k:'a2',icon:'gavel',iconBg:'#FFF4CC',iconFg:'#8A6A00',title:'Conformité & pièces',meta:'RCCM, statuts, attestation fiscale',tag:'2 manquantes',tagBg:'#FFF4CC',tagFg:'#6B5200',
+         body:'Le RCCM et l\u2019attestation de situation fiscale doivent être renouvelés avant le 30 septembre 2026.',
+         rows:[{label:'RCCM',value:'À renouveler'},{label:'Statuts',value:'Validé'}]},
+        {k:'a3',icon:'groups',iconBg:'#F2F8FC',iconFg:'#4A5A66',title:'Mandataires & droits',meta:'4 utilisateurs, 2 signataires',tag:'4 accès',tagBg:'#EAF5FB',tagFg:'#00567F',
+         body:'Deux signatures sont requises au-delà de 1 000 000 F. Les consultations sont ouvertes à l\u2019ensemble des mandataires.',
+         rows:[{label:'Signataires',value:'2'},{label:'Consultation',value:'4'}]},
+        {k:'a4',icon:'tune',iconBg:'#F2F8FC',iconFg:'#4A5A66',title:'Plafonds & limites',meta:'Journalier, mensuel, par canal',tag:'Hérités',tagBg:'#F2F8FC',tagFg:'#4A5A66',
+         body:'Les plafonds sont hérités du groupe. Une dérogation temporaire peut être demandée pour 30 jours.',
+         rows:[{label:'Journalier',value:'1 500 000 F'},{label:'Mensuel',value:'5 000 000 F'}]}
+      ].map(a=>{
+        const open=!!this.state.acc[a.k];
+        return {title:a.title, meta:a.meta, body:a.body, rows:a.rows, tag:a.tag, tagBg:a.tagBg, tagFg:a.tagFg,
+          icon:a.icon, iconBg:a.iconBg, iconFg:a.iconFg,
+          open, bg: open ? '#FBFDFE' : '#fff', chev: open ? 'expand_less' : 'expand_more',
+          flip:()=>this.flipAcc(a.k)};
+      }),
+      accAllLabel: Object.keys(this.state.acc).every(k=>this.state.acc[k]) ? 'Tout replier' : 'Tout déplier',
+      toggleAllAcc:()=>{
+        const allOpen = Object.keys(this.state.acc).every(k=>this.state.acc[k]);
+        const next={}; Object.keys(this.state.acc).forEach(k=>{ next[k]=!allOpen; });
+        this.setState({acc:next});
+      },
+
+      menuItems:[
+        {icon:'visibility',label:'Voir le détail',shortcut:'↵'},
+        {icon:'download',label:'Télécharger le reçu',shortcut:''},
+        {icon:'replay',label:'Rejouer l\u2019opération',shortcut:'⌘R'},
+        {icon:'flag',label:'Signaler un litige',shortcut:''},
+        {icon:'delete',label:'Supprimer',shortcut:'⌫',danger:true}
+      ].map((m,i)=>({label:m.label, icon:m.icon, shortcut:m.shortcut,
+        fg:m.danger?'#8C2020':'#06283A', iconFg:m.danger?'#D24545':'#7C8B96',
+        sep:i===0?'transparent':'#F3F7FA'})),
+
+      suggestions:[
+        {icon:'business',label:'SOTRACO SA',meta:'Fournisseur · BF00 4471 2201',bg:'#F4FAFD'},
+        {icon:'business',label:'SOTRAPAL Sarl',meta:'Fournisseur · BF00 4471 3390',bg:'#fff'},
+        {icon:'history',label:'sotraco facture août',meta:'Recherche récente',bg:'#fff'}
+      ],
+
+      weekDays:['lu','ma','me','je','ve','sa','di'].map(d=>({label:d})),
+      calDays:Array.from({length:35},(_,i)=>{
+        const day=i-1;
+        const inMonth = day>=1 && day<=30;
+        const sel = day===this.state.calDay;
+        const inRange = inMonth && day>=this.state.calDay && day<=20;
+        return {
+          label: inMonth ? String(day) : '',
+          weight: sel ? 800 : 700,
+          bg: sel ? '#009FE3' : (inRange ? '#EAF5FB' : 'transparent'),
+          fg: sel ? '#06283A' : (inMonth ? '#06283A' : '#C3D2DC'),
+          pick: inMonth ? (()=>this.setState({calDay:day})) : (()=>{})
+        };
+      }),
+      calRangeLabel: 'Du '+String(this.state.calDay).padStart(2,'0')+'/09 au 20/09/2026',
+
+      timeline:[
+        {icon:'edit',dotBg:'#EAF5FB',dotFg:'#0079AD',line:'#E3EDF4',title:'Virement créé',body:'Par Salif Ouédraogo depuis WK Distribution.',time:'20 sept. 07:41'},
+        {icon:'verified',dotBg:'#E4F6EE',dotFg:'#0A6F4C',line:'#E3EDF4',title:'Première signature',body:'Validée par Salif Ouédraogo.',time:'20 sept. 07:52'},
+        {icon:'verified_user',dotBg:'#E4F6EE',dotFg:'#0A6F4C',line:'#E3EDF4',title:'Seconde signature',body:'Validée par Aminata Traoré, gérante du groupe.',time:'20 sept. 08:00'},
+        {icon:'send',dotBg:'#FFF4CC',dotFg:'#8A6A00',line:'transparent',title:'Envoyé au réseau UEMOA',body:'Règlement attendu sous 2 heures ouvrées.',time:'20 sept. 08:02'}
+      ],
+
+      drawerRows:[
+        {label:'Bénéficiaire',value:'SOTRACO SA'},
+        {label:'Compte débité',value:'BF00 4471 1100'},
+        {label:'Canal',value:'Virement SEPA-UEMOA'},
+        {label:'Motif',value:'Facture transport sept.'},
+        {label:'Frais',value:'1 500 F'},
+        {label:'Signataires',value:'S. Ouédraogo, A. Traoré'}
+      ],
+      exportOptions:[
+        {icon:'picture_as_pdf',label:'PDF',meta:'Relevé mis en page'},
+        {icon:'table_view',label:'CSV',meta:'Données brutes'},
+        {icon:'code',label:'ISO 20022',meta:'Format bancaire'}
+      ],
+
+      drawerOpen:this.state.drawerOpen,
+      openDrawer:()=>this.setState({drawerOpen:true}),
+      closeDrawer:()=>this.setState({drawerOpen:false}),
+      sheetOpen:this.state.sheetOpen,
+      openSheet:()=>this.setState({sheetOpen:true}),
+      closeSheet:()=>this.setState({sheetOpen:false}),
+      toastOpen:this.state.toastOpen,
+      fireToast:()=>{ this.setState({toastOpen:true}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toastOpen:false}),4000); },
+      closeToast:()=>this.setState({toastOpen:false}),
+      stop:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet"><style>body{margin:0;background:#F2F8FC}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}.nb::-webkit-scrollbar{width:8px;height:8px}.nb::-webkit-scrollbar-thumb{background:#D3DFE7;border-radius:4px}a{color:#0079AD}a:hover{color:#00567F}input{font-family:inherit}</style></helmet>
+
+<div style="min-height:100vh;font-family:Manrope,system-ui,sans-serif;color:#06283A;background:#F2F8FC">
+
+  <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 28px;background:#fff;border-bottom:1px solid #E3EDF4">
+    <div style="min-width:0">
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0079AD">Espace marchand · Corporate</div>
+      <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-top:3px">Structure du client</div>
+      <div style="font-size:12.5px;font-weight:500;color:#7C8B96;margin-top:2px">Groupe, filiales, points de vente et comptes rattachés</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap">
+      <div onClick="{{ collapseAll }}" role="button" style="height:40px;padding:0 14px;border-radius:12px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer" style-hover="background:#E9F3FA"><span class="ms" style="font-size:19px;color:#7C8B96">unfold_less</span>Replier</div>
+      <div onClick="{{ expandAllNow }}" role="button" style="height:40px;padding:0 14px;border-radius:12px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer" style-hover="background:#E9F3FA"><span class="ms" style="font-size:19px;color:#7C8B96">unfold_more</span>Tout déplier</div>
+      <div onClick="{{ openAdd }}" role="button" style="height:40px;padding:0 16px;border-radius:12px;background:#009FE3;color:#06283A;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;cursor:pointer" style-active="opacity:.88"><span class="ms" style="font-size:19px">add_card</span>Ajouter un compte</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;padding:20px 28px 40px">
+
+    <div style="background:#fff;border:1px solid #E3EDF4;border-radius:18px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #EEF4F8">
+        <span class="ms" style="font-size:20px;color:#0079AD">account_tree</span>
+        <div style="font-size:14px;font-weight:800">Arborescence</div>
+        <div style="margin-left:auto;font-size:11.5px;font-weight:700;color:#7C8B96">{{ counterLabel }}</div>
+      </div>
+
+      <div style="padding:8px 8px 14px">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <div onClick="{{ r.select }}" role="button" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px 6px {{ r.pad }}px;border-radius:12px;cursor:pointer;background:{{ r.bg }};border-left:3px solid {{ r.rail }}" style-hover="background:#F4F9FC">
+            <div onClick="{{ r.toggle }}" role="button" style="width:24px;height:24px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;visibility:{{ r.chevVis }}"><span class="ms" style="font-size:20px;color:#7C8B96">{{ r.chev }}</span></div>
+            <div style="width:34px;height:34px;flex:none;border-radius:11px;background:{{ r.iconBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:19px;color:{{ r.iconFg }}">{{ r.icon }}</span></div>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:13.5px;font-weight:{{ r.weight }};letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+              <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</div>
+            </div>
+            <div style="font-size:12.5px;font-weight:800;color:#06283A;text-align:right;flex:none;display:{{ r.amountDisplay }}">{{ r.amount }}</div>
+            <div onClick="{{ r.add }}" role="button" title="Ajouter un compte" style="width:32px;height:32px;flex:none;border-radius:10px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:{{ r.addDisplay }};align-items:center;justify-content:center;cursor:pointer" style-hover="background:#009FE3;border-color:#009FE3"><span class="ms" style="font-size:18px;color:#0079AD">add</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <div style="background:#fff;border:1px solid #E3EDF4;border-radius:18px;padding:18px">
+        <div style="font-size:11.5px;font-weight:700;color:#7C8B96">{{ breadcrumb }}</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+          <div style="width:46px;height:46px;flex:none;border-radius:14px;background:{{ selIconBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:24px;color:{{ selIconFg }}">{{ selIcon }}</span></div>
+          <div style="min-width:0">
+            <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em">{{ selName }}</div>
+            <div style="font-size:12.5px;font-weight:600;color:#7C8B96;margin-top:2px">{{ selCode }} · {{ selPays }}</div>
+          </div>
+          <div style="margin-left:auto;font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#06283A;background:#FFDD00;border-radius:99px;padding:5px 10px;flex:none">{{ selType }}</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+            <div style="border-radius:14px;background:#F2F8FC;padding:12px 13px">
+              <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ s.label }}</div>
+              <div style="font-size:17px;font-weight:800;letter-spacing:-0.02em;margin-top:5px">{{ s.value }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:9px;margin-top:14px;padding:11px 13px;border-radius:14px;background:#F2F8FC">
+          <span class="ms" style="font-size:18px;color:#0079AD">admin_panel_settings</span>
+          <div style="font-size:12px;font-weight:600;color:#4A5A66">Responsable : {{ selResp }} · droits de signature sur les comptes de l'entité</div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #E3EDF4;border-radius:18px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #EEF4F8">
+          <span class="ms" style="font-size:20px;color:#0079AD">account_balance_wallet</span>
+          <div style="font-size:14px;font-weight:800">Comptes de l'entité</div>
+          <div onClick="{{ openAdd }}" role="button" style="margin-left:auto;height:34px;padding:0 12px;border-radius:10px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer" style-hover="background:#E9F3FA"><span class="ms" style="font-size:17px">add</span>Ajouter</div>
+        </div>
+        <sc-for list="{{ selComptes }}" as="c" hint-placeholder-count="2">
+          <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #F3F7FA">
+            <div style="width:36px;height:36px;flex:none;border-radius:11px;background:#EAF5FB;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:19px;color:#0079AD">{{ c.icon }}</span></div>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</div>
+              <div style="font-size:11.5px;font-weight:600;color:#7C8B96;margin-top:2px">{{ c.num }} · {{ c.kind }}</div>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div style="font-size:13.5px;font-weight:800;display:{{ soldeDisplay }}">{{ c.solde }}</div>
+              <div style="font-size:11px;font-weight:700;color:#7C8B96;margin-top:2px">{{ c.status }}</div>
+            </div>
+            <span class="ms" style="font-size:20px;color:#B4C3CD">more_vert</span>
+          </div>
+        </sc-for>
+        <div style="padding:12px 16px;font-size:11.5px;font-weight:600;color:#7C8B96">Un compte créé ici hérite des plafonds et des validateurs de l'entité parente.</div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(6,40,58,0.42);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50">
+    <div style="width:100%;max-width:460px;background:#fff;border-radius:20px;padding:22px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div style="min-width:0">
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">Nouveau compte</div>
+          <div style="font-size:12.5px;font-weight:600;color:#7C8B96;margin-top:3px">Rattaché à {{ selName }}</div>
+        </div>
+        <div onClick="{{ closeAdd }}" role="button" style="margin-left:auto;width:36px;height:36px;border-radius:11px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none"><span class="ms" style="font-size:20px;color:#7C8B96">close</span></div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:20px 0 8px">Type de compte</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
+        <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4">
+          <div onClick="{{ k.pick }}" role="button" style="border-radius:13px;border:1.5px solid {{ k.border }};background:{{ k.bg }};padding:11px 12px;cursor:pointer;min-height:44px">
+            <span class="ms" style="font-size:19px;color:#0079AD">{{ k.icon }}</span>
+            <div style="font-size:12.5px;font-weight:800;margin-top:6px">{{ k.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:18px 0 8px">Libellé du compte</div>
+      <div style="height:50px;border-radius:13px;background:#fff;border:1.5px solid #009FE3;display:flex;align-items:center;padding:0 14px;gap:10px">
+        <span class="ms" style="font-size:19px;color:#0079AD">badge</span>
+        <input value="{{ draftName }}" onChange="{{ setDraftName }}" placeholder="Ex. Compte collecte Ouaga 2000" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;font-weight:700;color:#06283A;min-width:0">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+        <div style="border-radius:13px;background:#F2F8FC;padding:11px 13px">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">Devise</div>
+          <div style="font-size:14px;font-weight:800;margin-top:4px">XOF</div>
+        </div>
+        <div style="border-radius:13px;background:#F2F8FC;padding:11px 13px">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">Plafond hérité</div>
+          <div style="font-size:14px;font-weight:800;margin-top:4px">5 000 000</div>
+        </div>
+      </div>
+
+      <div onClick="{{ confirmAdd }}" role="button" style="height:52px;border-radius:14px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:18px" style-active="opacity:.88"><span class="ms" style="font-size:20px">check</span>Créer le compte</div>
+      <div style="font-size:11.5px;font-weight:600;color:#7C8B96;text-align:center;margin-top:10px">Validation requise par le gérant du groupe sous 24 h.</div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showSoldes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Affichage&quot;}}">
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const T = (id,type,name,pays,code,resp,comptes,children)=>({id,type,name,pays,code,resp,comptes,children:children||[]});
+    const c = (id,name,num,kind,solde,icon,status)=>({id,name,num,kind,solde,icon,status:status||'Actif'});
+    this.state = {
+      selectedId:'g1',
+      addOpen:false,
+      draftKind:'Collecte',
+      draftName:'',
+      seq:1,
+      expanded:{g1:true,f1:true,f2:true,f3:false},
+      tree:[
+        T('g1','Groupe','Wend-Kuuni Holding','UEMOA · 3 pays','GRP-4471','Aminata Traoré',[
+          c('a1','Compte consolidation groupe','BF 0079 4471 001','Consolidation','48 260 500','hub'),
+          c('a2','Compte séquestre','BF 0079 4471 009','Séquestre','12 000 000','lock')
+        ],[
+          T('f1','Filiale','WK Distribution','Burkina Faso','FIL-001','Salif Ouédraogo',[
+            c('b1','Compte principal','BF 0079 4471 110','Principal','18 420 000','account_balance'),
+            c('b2','Compte paie salaires','BF 0079 4471 112','Paie','3 900 000','payments')
+          ],[
+            T('p1','Point de vente','Ouaga 2000','Ouagadougou','PDV-11','Rasmata Kaboré',[
+              c('d1','Caisse Ouaga 2000','BF 0079 4471 211','Encaissement','2 145 000','point_of_sale')
+            ]),
+            T('p2','Point de vente','Bobo Centre','Bobo-Dioulasso','PDV-12','Issa Sanou',[
+              c('d2','Caisse Bobo Centre','BF 0079 4471 212','Encaissement','1 280 400','point_of_sale')
+            ])
+          ]),
+          T('f2','Filiale','WK Logistique','Côte d\u2019Ivoire','FIL-002','Konan N\u2019Guessan',[
+            c('e1','Compte principal','CI 0079 4471 120','Principal','9 750 000','account_balance')
+          ],[
+            T('p3','Entrepôt','Yopougon','Abidjan','SIT-21','Adjoua Bamba',[
+              c('e2','Compte frais logistiques','CI 0079 4471 221','Dépenses','860 000','local_shipping')
+            ])
+          ]),
+          T('f3','Filiale','WK Agro','Mali','FIL-003','Fatoumata Diarra',[
+            c('h1','Compte principal','ML 0079 4471 130','Principal','4 015 000','account_balance')
+          ])
+        ])
+      ]
+    };
+  }
+
+  findNode(id,nodes){
+    const list = nodes || this.state.tree;
+    for(const n of list){
+      if(n.id===id) return n;
+      const f = this.findNode(id,n.children);
+      if(f) return f;
+    }
+    return null;
+  }
+  pathTo(id,nodes,acc){
+    const list = nodes || this.state.tree; const trail = acc || [];
+    for(const n of list){
+      if(n.id===id) return trail.concat([n]);
+      const f = this.pathTo(id,n.children,trail.concat([n]));
+      if(f) return f;
+    }
+    return null;
+  }
+  countAll(n){
+    let e=0,c=n.comptes.length;
+    for(const ch of n.children){ e+=1; const r=this.countAll(ch); e+=r.e; c+=r.c; }
+    return {e,c};
+  }
+  walk(fn,nodes){ for(const n of (nodes||this.state.tree)){ fn(n); this.walk(fn,n.children); } }
+
+  toggle(id){ this.setState(s=>({expanded:Object.assign({},s.expanded,{[id]:!s.expanded[id]})})); }
+  select(id){ this.setState({selectedId:id}); }
+
+  renderVals(){
+    const showSolde = this.props.showSoldes !== false;
+    const sel = this.findNode(this.state.selectedId) || this.state.tree[0];
+    const meta = {
+      'Groupe':{icon:'hub',bg:'#0079B8',fg:'#FFDD00'},
+      'Filiale':{icon:'domain',bg:'#EAF5FB',fg:'#0079AD'},
+      'Point de vente':{icon:'storefront',bg:'#FFF6CC',fg:'#8A6D00'},
+      'Entrepôt':{icon:'warehouse',bg:'#FFF6CC',fg:'#8A6D00'}
+    };
+    const rows = [];
+    const push = (n,depth)=>{
+      const m = meta[n.type] || meta['Filiale'];
+      const open = !!this.state.expanded[n.id];
+      const hasKids = n.children.length>0 || n.comptes.length>0;
+      const isSel = n.id===this.state.selectedId;
+      const cnt = this.countAll(n);
+      rows.push({
+        id:n.id, name:n.name,
+        sub:n.type+' · '+n.code+' · '+n.pays+' · '+cnt.c+' comptes',
+        icon:m.icon, iconBg:m.bg, iconFg:m.fg,
+        pad: 10 + depth*26,
+        rail: 'transparent',
+        bg: isSel ? '#F2F6F9' : 'transparent',
+        weight: 800,
+        chev: open ? 'expand_more' : 'chevron_right',
+        chevVis: hasKids ? 'visible' : 'hidden',
+        amount:'', amountDisplay:'none',
+        addDisplay:'flex',
+        select:()=>this.select(n.id),
+        toggle:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.toggle(n.id); },
+        add:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({selectedId:n.id,addOpen:true,draftName:''}); }
+      });
+      if(!open) return;
+      for(const a of n.comptes){
+        rows.push({
+          id:a.id, name:a.name, sub:'Compte '+a.kind+' · '+a.num,
+          icon:a.icon, iconBg:'#F2F8FC', iconFg:'#7C8B96',
+          pad: 10 + (depth+1)*26,
+          rail:'transparent', bg:'transparent', weight:700,
+          chev:'', chevVis:'hidden',
+          amount: showSolde ? a.solde+' F' : a.status,
+          amountDisplay:'block', addDisplay:'none',
+          select:()=>this.select(n.id),
+          toggle:()=>{}, add:()=>{}
+        });
+      }
+      for(const ch of n.children) push(ch,depth+1);
+    };
+    for(const n of this.state.tree) push(n,0);
+
+    let ent=0, cpt=0;
+    this.walk(n=>{ ent+=1; cpt+=n.comptes.length; });
+
+    const selCnt = this.countAll(sel);
+    const trail = this.pathTo(sel.id) || [sel];
+    const sm = meta[sel.type] || meta['Filiale'];
+    const kindDefs = [
+      {label:'Collecte',icon:'savings'},
+      {label:'Encaissement',icon:'point_of_sale'},
+      {label:'Paie',icon:'payments'},
+      {label:'Dépenses',icon:'receipt_long'}
+    ];
+
+    return {
+      rows,
+      counterLabel: ent+' entités · '+cpt+' comptes',
+      breadcrumb: trail.map(n=>n.name).join('  ›  '),
+      selName: sel.name, selCode: sel.code, selPays: sel.pays, selType: sel.type, selResp: sel.resp,
+      selIcon: sm.icon, selIconBg: sm.bg, selIconFg: sm.fg,
+      selComptes: sel.comptes,
+      soldeDisplay: showSolde ? 'block' : 'none',
+      stats: [
+        {label:'Entités rattachées', value:String(selCnt.e)},
+        {label:'Comptes', value:String(selCnt.c)},
+        {label:'Solde consolidé', value: showSolde ? this.sum(sel)+' F' : '—'}
+      ],
+      addOpen: this.state.addOpen,
+      draftName: this.state.draftName,
+      setDraftName: e=>this.setState({draftName:e.target.value}),
+      kinds: kindDefs.map(k=>({
+        label:k.label, icon:k.icon,
+        border: this.state.draftKind===k.label ? '#009FE3' : '#E3EDF4',
+        bg: this.state.draftKind===k.label ? '#EAF5FB' : '#fff',
+        pick: ()=>this.setState({draftKind:k.label})
+      })),
+      openAdd: ()=>this.setState({addOpen:true,draftName:''}),
+      closeAdd: ()=>this.setState({addOpen:false}),
+      confirmAdd: ()=>this.addAccount(),
+      collapseAll: ()=>this.setAll(false),
+      expandAllNow: ()=>this.setAll(true)
+    };
+  }
+
+  sum(n){
+    let t=0;
+    const add=(x)=>{ for(const a of x.comptes) t+=parseInt(String(a.solde).replace(/\s/g,''),10)||0; for(const ch of x.children) add(ch); };
+    add(n);
+    return t.toLocaleString('fr-FR').replace(/,/g,' ');
+  }
+  setAll(v){
+    const e={};
+    this.walk(n=>{ e[n.id]=v; });
+    if(!v) e[this.state.tree[0].id]=true;
+    this.setState({expanded:e});
+  }
+  addAccount(){
+    const id = 'new'+this.state.seq;
+    const kindIcons = {Collecte:'savings',Encaissement:'point_of_sale',Paie:'payments','Dépenses':'receipt_long'};
+    const target = this.findNode(this.state.selectedId);
+    if(!target) return;
+    target.comptes = target.comptes.concat([{
+      id, name: this.state.draftName || ('Compte '+this.state.draftKind.toLowerCase()+' '+target.name),
+      num:'— en cours d\u2019attribution', kind:this.state.draftKind, solde:'0',
+      icon: kindIcons[this.state.draftKind]||'account_balance', status:'À valider'
+    }]);
+    this.setState(s=>({
+      seq:s.seq+1, addOpen:false, draftName:'',
+      expanded:Object.assign({},s.expanded,{[target.id]:true}),
+      tree:s.tree.slice()
+    }));
+  }
+}
+</script>
+</body>
+</html>

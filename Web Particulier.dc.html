@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet"><style>body{margin:0;background:#F2F8FC}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}.nb::-webkit-scrollbar{width:8px;height:8px}.nb::-webkit-scrollbar-thumb{background:#D3DFE7;border-radius:4px}a{color:#0079AD}a:hover{color:#00567F}input{font-family:inherit}</style></helmet>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));font-family:Manrope,system-ui,sans-serif;color:#06283A">
+  <div style="padding:56px 56px 48px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#0079B8;background-image:radial-gradient(88% 78% at 84% -14%,rgba(150,219,252,0.30) 0%,rgba(126,206,246,0) 66%),linear-gradient(156deg,#0079B8 0%,#005C88 48%,#00456A 100%)">
+    <svg width="420" height="420" viewBox="0 0 420 420" style="position:absolute;top:-40px;right:-60px;pointer-events:none">
+      <defs><pattern id="wbg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#FFDD00" stroke-opacity="0.30" stroke-width="1.6"></path><circle cx="20" cy="20" r="2.6" fill="#FFFFFF" fill-opacity="0.18"></circle></pattern>
+      <radialGradient id="wbgf" cx="76%" cy="16%" r="74%"><stop offset="0%" stop-color="#fff" stop-opacity="1"></stop><stop offset="100%" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+      <mask id="wbgm"><rect width="420" height="420" fill="url(#wbgf)"></rect></mask></defs>
+      <rect width="420" height="420" fill="url(#wbg)" mask="url(#wbgm)"></rect>
+    </svg>
+    <img src="logo.png" alt="Coris Money" style="height:52px;width:auto;display:block;background:#fff;border-radius:12px;padding:6px 9px;align-self:flex-start;position:relative">
+    <div style="position:relative;margin-top:auto;max-width:460px">
+      <div style="font-size:42px;font-weight:800;letter-spacing:-0.035em;line-height:1.05;text-wrap:pretty">Votre banque,<br><span style="color:#FFDD00">où que vous soyez.</span></div>
+      <div style="font-size:16px;font-weight:500;line-height:1.55;color:#DCEEF8;margin-top:16px">Transferts, factures, cartes et épargne : retrouvez sur grand écran tous les services de votre portefeuille Coris Money.</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:28px">
+        <sc-for list="{{ loginPoints }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:19px;color:#FFDD00">{{ p.icon }}</span></div>
+            <div style="font-size:14px;font-weight:600;color:#DCEEF8">{{ p.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:relative;font-size:12px;font-weight:600;color:#A9D5EC;margin-top:40px">Établissement agréé UEMOA · fonds cantonnés en banque</div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;padding:48px 40px;background:#fff">
+    <div style="width:100%;max-width:400px">
+      <div style="font-size:12px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:#0079AD">Espace personnel</div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;margin-top:8px">Connexion</div>
+      <div style="font-size:14px;font-weight:500;color:#7C8B96;margin-top:6px;line-height:1.5">Saisissez votre numéro de téléphone et votre code secret.</div>
+
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:26px 0 7px">Numéro de téléphone</div>
+      <div style="height:54px;border-radius:14px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;padding:0 15px;gap:10px">
+        <span class="ms" style="font-size:19px;color:#7C8B96">smartphone</span>
+        <div style="font-size:15.5px;font-weight:700;letter-spacing:0.02em">+226 70 12 34 56</div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:18px 0 7px">Code secret</div>
+      <div style="height:54px;border-radius:14px;background:#fff;border:1.5px solid #009FE3;display:flex;align-items:center;padding:0 15px;gap:10px">
+        <span class="ms" style="font-size:19px;color:#0079AD">lock</span>
+        <div style="flex:1;font-size:19px;font-weight:800;letter-spacing:0.3em;color:#06283A">••••</div>
+        <span class="ms" style="font-size:20px;color:#7C8B96">visibility</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px">
+        <div onClick="{{ toggleRemember }}" role="button" style="display:flex;align-items:center;gap:9px;cursor:pointer;min-height:40px">
+          <div style="width:20px;height:20px;border-radius:6px;border:1.5px solid {{ rememberBorder }};background:{{ rememberBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:15px;color:#fff">{{ rememberIcon }}</span></div>
+          <div style="font-size:13px;font-weight:700;color:#4A5A66">Se souvenir de ce poste</div>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:#0079AD;cursor:pointer">Code oublié ?</div>
+      </div>
+
+      <div onClick="{{ doLogin }}" role="button" style="height:54px;border-radius:14px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:800;cursor:pointer;margin-top:20px" style-active="opacity:.88"><span class="ms" style="font-size:20px">login</span>Se connecter</div>
+
+      <div style="display:flex;align-items:flex-start;gap:9px;margin-top:18px;padding:12px 13px;border-radius:14px;background:#F2F8FC">
+        <span class="ms" style="font-size:18px;color:#0079AD">verified_user</span>
+        <div style="font-size:11.5px;font-weight:500;line-height:1.45;color:#4A5A66">Un code de confirmation est envoyé par SMS à chaque connexion depuis un nouvel appareil.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:flex;font-family:Manrope,system-ui,sans-serif;color:#06283A;background:#F2F8FC">
+
+  <aside style="width:250px;flex:none;min-height:100vh;display:flex;flex-direction:column;padding:22px 14px;color:#fff;position:sticky;top:0;height:100vh;background:#0079B8;background-image:linear-gradient(176deg,#0079B8 0%,#005C88 52%,#00456A 100%)">
+    <img src="logo.png" alt="Coris Money" style="height:42px;width:auto;display:block;background:#fff;border-radius:10px;padding:5px 7px;align-self:flex-start;margin:4px 6px 22px">
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+        <div onClick="{{ n.go }}" role="button" style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;cursor:pointer;background:{{ n.bg }};min-height:44px">
+          <span class="ms" style="font-size:21px;color:{{ n.fg }}">{{ n.icon }}</span>
+          <div style="flex:1;font-size:13.5px;font-weight:{{ n.weight }};color:{{ n.fg }}">{{ n.label }}</div>
+          <div style="font-size:10.5px;font-weight:800;color:#06283A;background:#FFDD00;border-radius:99px;padding:2px 7px;display:{{ n.badgeDisplay }}">{{ n.badge }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;border-radius:14px;background:rgba(255,255,255,0.12);padding:13px">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#DCEEF8">Titulaire</div>
+      <div style="font-size:14px;font-weight:800;margin-top:4px">Aminata Traoré</div>
+      <div style="font-size:11.5px;font-weight:600;color:#DCEEF8;margin-top:2px">Niveau 2 vérifié · Ouagadougou</div>
+      <div onClick="{{ logout }}" role="button" style="display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,0.18);cursor:pointer;min-height:36px">
+        <span class="ms" style="font-size:18px;color:#FFDD00">logout</span>
+        <div style="font-size:12.5px;font-weight:700">Se déconnecter</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="nb" style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:18px;padding:18px 28px;background:#fff;border-bottom:1px solid #E3EDF4;position:sticky;top:0;z-index:20">
+      <div style="min-width:0">
+        <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em">{{ pageTitle }}</div>
+        <div style="font-size:12.5px;font-weight:500;color:#7C8B96;margin-top:2px">{{ pageSub }}</div>
+      </div>
+      <div style="flex:1;max-width:340px;margin-left:auto;height:42px;border-radius:12px;background:#F2F8FC;display:flex;align-items:center;gap:9px;padding:0 13px">
+        <span class="ms" style="font-size:19px;color:#7C8B96">search</span>
+        <input value="{{ search }}" onChange="{{ setSearch }}" placeholder="Rechercher une opération, un bénéficiaire" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;font-weight:600;color:#06283A;min-width:0">
+      </div>
+      <div onClick="{{ goSettings }}" role="button" style="position:relative;width:42px;height:42px;border-radius:12px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">
+        <span class="ms" style="font-size:21px;color:#06283A">notifications</span>
+        <div style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#009FE3;border:1.5px solid #fff"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex:none">
+        <div style="width:40px;height:40px;border-radius:20px;background:#FFDD00;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#06283A">AT</div>
+        <div style="min-width:0">
+          <div style="font-size:13px;font-weight:800;white-space:nowrap">Aminata Traoré</div>
+          <div style="font-size:11px;font-weight:600;color:#7C8B96">Compte personnel</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;padding:24px 28px 40px">
+
+      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #E3EDF4">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ k.label }}</div>
+                <span class="ms" style="font-size:19px;color:#0079AD">{{ k.icon }}</span>
+              </div>
+              <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-top:8px;font-variant-numeric:tabular-nums">{{ k.value }}</div>
+              <div style="font-size:11.5px;font-weight:700;color:{{ k.trendColor }};margin-top:4px">{{ k.trend }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px">
+          <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #E3EDF4;min-width:0">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+              <div>
+                <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Vos mouvements des 14 derniers jours</div>
+                <div style="font-size:12px;font-weight:500;color:#7C8B96;margin-top:3px">Entrées et sorties, tous comptes confondus</div>
+              </div>
+              <div style="font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer">Exporter</div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:20px">
+              <sc-for list="{{ chart }}" as="c" hint-placeholder-count="14">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0">
+                  <div style="width:100%;border-radius:6px 6px 0 0;background:{{ c.color }};height:{{ c.height }}"></div>
+                  <div style="font-size:9.5px;font-weight:700;color:#94A5B1">{{ c.day }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #E3EDF4;min-width:0">
+            <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Actions rapides</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+              <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="4">
+                <div onClick="{{ q.go }}" role="button" style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:13px;background:#F2F8FC;cursor:pointer;min-height:44px" style-hover="background:#E7F1F9">
+                  <div style="width:36px;height:36px;border-radius:11px;background:{{ q.bg }};display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:19px;color:{{ q.fg }}">{{ q.icon }}</span></div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:13.5px;font-weight:800">{{ q.label }}</div>
+                    <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ q.sub }}</div>
+                  </div>
+                  <span class="ms" style="font-size:18px;color:#BCCBD6">chevron_right</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div class="nb" style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;margin-top:14px;overflow-x:auto">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 18px 12px">
+            <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Dernières opérations</div>
+            <div onClick="{{ goHistory }}" role="button" style="font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer">Tout l'historique</div>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(190px,2fr) minmax(110px,1.4fr) minmax(90px,1fr) minmax(100px,1fr) minmax(90px,0.9fr);gap:12px;padding:10px 18px;background:#F8FBFD;border-top:1px solid #EEF4F8;border-bottom:1px solid #EEF4F8">
+            <sc-for list="{{ txCols }}" as="h" hint-placeholder-count="5"><div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ h.label }}</div></sc-for>
+          </div>
+          <sc-for list="{{ txs }}" as="t" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:minmax(190px,2fr) minmax(110px,1.4fr) minmax(90px,1fr) minmax(100px,1fr) minmax(90px,0.9fr);gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #F3F7FA" style-hover="background:#F8FBFD">
+              <div style="display:flex;align-items:center;gap:11px;min-width:0">
+                <div style="width:36px;height:36px;border-radius:11px;background:{{ t.iconBg }};display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:19px;color:{{ t.iconFg }}">{{ t.icon }}</span></div>
+                <div style="min-width:0">
+                  <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+                  <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ t.ref }}</div>
+                </div>
+              </div>
+              <div style="font-size:12.5px;font-weight:600;color:#4A5A66">{{ t.channel }}</div>
+              <div style="font-size:12.5px;font-weight:600;color:#7C8B96">{{ t.date }}</div>
+              <div style="font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:{{ t.amountColor }}">{{ t.amount }}</div>
+              <div><div style="display:inline-block;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:{{ t.statusBg }};color:{{ t.statusFg }}">{{ t.status }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isTransfers }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start">
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;overflow:hidden">
+            <div class="nb" style="display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px;border-bottom:1px solid #EEF4F8">
+              <sc-for list="{{ transferTabs }}" as="t" hint-placeholder-count="3">
+                <div onClick="{{ t.pick }}" role="button" style="padding:9px 14px;border-radius:11px;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:1px solid {{ t.border }};min-height:40px;display:flex;align-items:center">{{ t.label }}</div>
+              </sc-for>
+            </div>
+            <div style="padding:18px">
+              <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:8px">Compte à débiter</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="3">
+                  <div onClick="{{ a.pick }}" role="button" style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;cursor:pointer;background:{{ a.rowBg }};border:1.5px solid {{ a.border }};min-height:44px">
+                    <div style="width:38px;height:38px;border-radius:12px;background:{{ a.iconBg }};display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:20px;color:#06283A">{{ a.icon }}</span></div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:13.5px;font-weight:700">{{ a.name }}</div>
+                      <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ a.sub }}</div>
+                    </div>
+                    <div style="font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums">{{ a.balance }}</div>
+                    <span class="ms" style="font-size:20px;color:{{ a.checkFg }}">{{ a.check }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px">
+                <div>
+                  <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Bénéficiaire</div>
+                  <div style="height:52px;border-radius:13px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;padding:0 14px;gap:9px">
+                    <span class="ms" style="font-size:19px;color:#7C8B96">person</span>
+                    <div style="font-size:14px;font-weight:700">Ibrahim Sawadogo</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin-bottom:7px">Montant</div>
+                  <div style="height:52px;border-radius:13px;background:#fff;border:1.5px solid #009FE3;display:flex;align-items:center;padding:0 14px;gap:9px">
+                    <div style="flex:1;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{ amountDisplay }}</div>
+                    <div style="font-size:13px;font-weight:700;color:#8B9BA7">FCFA</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+                <sc-for list="{{ quickAmounts }}" as="q" hint-placeholder-count="4">
+                  <div onClick="{{ q.pick }}" role="button" style="padding:9px 13px;border-radius:99px;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ q.bg }};color:{{ q.fg }};border:1px solid {{ q.border }};min-height:38px;display:flex;align-items:center">{{ q.label }}</div>
+                </sc-for>
+              </div>
+
+              <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:20px 0 7px">Motif</div>
+              <div style="min-height:52px;border-radius:13px;background:#F2F8FC;border:1.5px solid #E3EDF4;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:600;color:#4A5A66">Soutien famille · septembre</div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;padding:18px">
+            <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Récapitulatif</div>
+            <div style="margin-top:14px;border-radius:14px;background:#F2F8FC;padding:14px">
+              <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">Total débité</div>
+              <div style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-top:5px;color:#0079AD;font-variant-numeric:tabular-nums">{{ totalLine }}</div>
+            </div>
+            <div style="margin-top:6px">
+              <sc-for list="{{ summaryRows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #EEF4F8">
+                  <div style="font-size:12.5px;font-weight:600;color:#7C8B96">{{ r.k }}</div>
+                  <div style="font-size:13.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums">{{ r.v }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:11px 12px;border-radius:13px;background:#F2F8FC">
+              <span class="ms" style="font-size:18px;color:#0079AD">verified_user</span>
+              <div style="font-size:11.5px;font-weight:500;line-height:1.45;color:#4A5A66">Vérifiez le bénéficiaire : une opération validée est irrévocable. Ne communiquez jamais votre code secret.</div>
+            </div>
+            <div onClick="{{ validate }}" role="button" style="height:52px;border-radius:14px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:16px" style-active="opacity:.88"><span class="ms" style="font-size:20px">lock_open</span>Valider le transfert</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBills }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid #F2D98A;background:#FFF9E3;margin-bottom:14px">
+          <span class="ms" style="font-size:21px;color:#8A6A00">warning</span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:800;color:#5E4A00">3 factures à payer ce mois</div>
+            <div style="font-size:12px;font-weight:600;color:#6B5A00;margin-top:2px">43 250 F au total · la plus proche échoit dans 7 jours</div>
+          </div>
+          <div style="font-size:12.5px;font-weight:800;color:#5E4A00;cursor:pointer">Tout régler</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+          <sc-for list="{{ billGroups }}" as="g" hint-placeholder-count="4">
+            <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;overflow:hidden">
+              <div style="padding:14px 16px;border-bottom:1px solid #EEF4F8;font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ g.title }}</div>
+              <sc-for list="{{ g.items }}" as="b" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid #F3F7FA;cursor:pointer;min-height:44px" style-hover="background:#F8FBFD">
+                  <div style="width:36px;height:36px;border-radius:11px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:19px;color:#06283A">{{ b.icon }}</span></div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:13.5px;font-weight:700">{{ b.name }}</div>
+                    <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ b.sub }}</div>
+                  </div>
+                  <div style="font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:{{ b.amountColor }}">{{ b.amount }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCards }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start">
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;padding:18px">
+            <div style="border-radius:18px;padding:20px;color:#fff;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;background:#0079B8;background-image:linear-gradient(156deg,#0079B8 0%,#005C88 48%,#00456A 100%)">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#DCEEF8">Carte virtuelle</div>
+                <div style="width:32px;height:22px;border-radius:5px;background:#FFDD00"></div>
+              </div>
+              <div>
+                <div style="font-size:19px;font-weight:700;letter-spacing:0.14em;font-variant-numeric:tabular-nums">4812  6640  1183  7712</div>
+                <div style="display:flex;gap:18px;margin-top:12px;font-size:11px;font-weight:600;color:#DCEEF8"><div>AMINATA TRAORÉ</div><div>08/29</div></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+              <sc-for list="{{ cardStats }}" as="c" hint-placeholder-count="2">
+                <div style="border:1px solid #E3EDF4;border-radius:13px;padding:13px">
+                  <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ c.label }}</div>
+                  <div style="font-size:17px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums;color:{{ c.color }}">{{ c.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;overflow:hidden">
+            <div style="padding:16px 18px;font-size:15px;font-weight:800;letter-spacing:-0.01em;border-bottom:1px solid #EEF4F8">Réglages et plafonds</div>
+            <sc-for list="{{ cardToggles }}" as="t" hint-placeholder-count="3">
+              <div onClick="{{ t.toggle }}" role="button" style="display:flex;align-items:center;gap:13px;padding:14px 18px;border-bottom:1px solid #F3F7FA;cursor:pointer;min-height:44px">
+                <span class="ms" style="font-size:21px;color:#0079AD">{{ t.icon }}</span>
+                <div style="flex:1"><div style="font-size:13.5px;font-weight:700">{{ t.label }}</div><div style="font-size:11.5px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ t.sub }}</div></div>
+                <div style="width:48px;height:28px;border-radius:14px;background:{{ t.trackBg }};display:flex;align-items:center;padding:3px;justify-content:{{ t.justify }};transition:all .2s;flex:none"><div style="width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></div></div>
+              </div>
+            </sc-for>
+            <div style="padding:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:13.5px;font-weight:700">Plafond de paiement mensuel</div>
+                <div style="font-size:13.5px;font-weight:800;color:#0079AD;font-variant-numeric:tabular-nums">{{ capLabel }}</div>
+              </div>
+              <input type="range" min="50000" max="2000000" step="50000" value="{{ cap }}" onChange="{{ setCap }}" style="width:100%;margin-top:10px;accent-color:#009FE3;height:28px">
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCheque }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start">
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;padding:18px">
+            <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em">Nouvelle demande</div>
+            <div style="font-size:12.5px;font-weight:500;color:#7C8B96;margin-top:4px;line-height:1.5">Délai de mise à disposition : 5 jours ouvrés. 2 500 F par carnet de 25 chèques.</div>
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:20px 0 8px">Nombre de carnets</div>
+            <div style="display:flex;gap:9px">
+              <sc-for list="{{ chequeCounts }}" as="c" hint-placeholder-count="4">
+                <div onClick="{{ c.pick }}" role="button" style="flex:1;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:1.5px solid {{ c.border }}">{{ c.n }}</div>
+              </sc-for>
+            </div>
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7;margin:20px 0 8px">Retrait</div>
+            <div style="border:1px solid #E3EDF4;border-radius:14px;overflow:hidden">
+              <sc-for list="{{ agencies }}" as="a" hint-placeholder-count="3">
+                <div onClick="{{ a.pick }}" role="button" style="display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid #F3F7FA;cursor:pointer;min-height:44px">
+                  <div style="width:20px;height:20px;border-radius:10px;border:2px solid {{ a.ring }};display:flex;align-items:center;justify-content:center;flex:none"><div style="width:10px;height:10px;border-radius:5px;background:{{ a.dot }}"></div></div>
+                  <div style="flex:1"><div style="font-size:13.5px;font-weight:700">{{ a.name }}</div><div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ a.sub }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;padding:18px">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">Carnet en cours</div>
+            <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-top:5px;font-variant-numeric:tabular-nums">6 <span style="font-size:14px;font-weight:700;color:#8B9BA7">sur 25 chèques</span></div>
+            <div style="height:6px;border-radius:3px;background:#E3EDF4;overflow:hidden;margin-top:12px"><div style="height:100%;background:#009FE3;width:24%"></div></div>
+            <div style="font-size:11.5px;font-weight:600;color:#8B9BA7;margin-top:8px">N° 4412001 à 4412025</div>
+            <div style="margin-top:16px;border-top:1px solid #EEF4F8;padding-top:14px">
+              <sc-for list="{{ chequeRows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #F3F7FA">
+                  <div style="font-size:12.5px;font-weight:600;color:#7C8B96">{{ r.k }}</div>
+                  <div style="font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums">{{ r.v }}</div>
+                </div>
+              </sc-for>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px">
+                <div style="font-size:13.5px;font-weight:800">Total des frais</div>
+                <div style="font-size:19px;font-weight:800;color:#0079AD;font-variant-numeric:tabular-nums">{{ chequeFee }}</div>
+              </div>
+            </div>
+            <div onClick="{{ submitCheque }}" role="button" style="height:52px;border-radius:14px;background:#009FE3;color:#06283A;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:16px">Envoyer la demande</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+        <div class="nb" style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;overflow-x:auto">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid #EEF4F8">
+            <sc-for list="{{ historyFilters }}" as="f" hint-placeholder-count="5">
+              <div onClick="{{ f.pick }}" role="button" style="padding:8px 13px;border-radius:11px;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};border:1px solid {{ f.border }};min-height:38px;display:flex;align-items:center">{{ f.label }}</div>
+            </sc-for>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <div style="padding:8px 13px;border-radius:11px;border:1px solid #E3EDF4;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px"><span class="ms" style="font-size:17px">download</span>Relevé PDF</div>
+              <div style="padding:8px 13px;border-radius:11px;border:1px solid #E3EDF4;font-size:12.5px;font-weight:800;color:#0079AD;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px"><span class="ms" style="font-size:17px">table_view</span>Export CSV</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(190px,2fr) minmax(110px,1.4fr) minmax(90px,1fr) minmax(100px,1fr) minmax(90px,0.9fr);gap:12px;padding:10px 18px;background:#F8FBFD;border-bottom:1px solid #EEF4F8">
+            <sc-for list="{{ txCols }}" as="h" hint-placeholder-count="5"><div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ h.label }}</div></sc-for>
+          </div>
+          <sc-for list="{{ allTxs }}" as="t" hint-placeholder-count="10">
+            <div style="display:grid;grid-template-columns:minmax(190px,2fr) minmax(110px,1.4fr) minmax(90px,1fr) minmax(100px,1fr) minmax(90px,0.9fr);gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #F3F7FA" style-hover="background:#F8FBFD">
+              <div style="display:flex;align-items:center;gap:11px;min-width:0">
+                <div style="width:36px;height:36px;border-radius:11px;background:{{ t.iconBg }};display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:19px;color:{{ t.iconFg }}">{{ t.icon }}</span></div>
+                <div style="min-width:0">
+                  <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+                  <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ t.ref }}</div>
+                </div>
+              </div>
+              <div style="font-size:12.5px;font-weight:600;color:#4A5A66">{{ t.channel }}</div>
+              <div style="font-size:12.5px;font-weight:600;color:#7C8B96">{{ t.date }}</div>
+              <div style="font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:{{ t.amountColor }}">{{ t.amount }}</div>
+              <div><div style="display:inline-block;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:{{ t.statusBg }};color:{{ t.statusFg }}">{{ t.status }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBenef }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="flex:1;max-width:380px;height:44px;border-radius:12px;background:#fff;border:1px solid #E3EDF4;display:flex;align-items:center;gap:9px;padding:0 13px">
+            <span class="ms" style="font-size:19px;color:#7C8B96">search</span>
+            <input value="{{ benefSearch }}" onChange="{{ setBenefSearch }}" placeholder="Rechercher un bénéficiaire" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;font-weight:600;color:#06283A;min-width:0">
+          </div>
+          <div style="margin-left:auto;height:44px;padding:0 16px;border-radius:12px;background:#009FE3;color:#06283A;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;cursor:pointer"><span class="ms" style="font-size:19px">person_add</span>Ajouter</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">
+          <sc-for list="{{ beneficiaries }}" as="b" hint-placeholder-count="8">
+            <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;padding:16px;cursor:pointer" style-hover="border-color:#009FE3">
+              <div style="display:flex;align-items:center;gap:11px">
+                <div style="width:42px;height:42px;border-radius:21px;background:#F2F8FC;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#0079AD;flex:none">{{ b.ini }}</div>
+                <div style="min-width:0">
+                  <div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.name }}</div>
+                  <div style="font-size:11.5px;font-weight:600;color:#8B9BA7;margin-top:2px">{{ b.phone }}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #EEF4F8">
+                <div style="font-size:11.5px;font-weight:600;color:#7C8B96">{{ b.last }}</div>
+                <div style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#F2F8FC;color:#0079AD">{{ b.tag }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start">
+          <sc-for list="{{ settingGroups }}" as="g" hint-placeholder-count="3">
+            <div style="background:#fff;border-radius:16px;border:1px solid #E3EDF4;overflow:hidden">
+              <div style="padding:14px 16px;border-bottom:1px solid #EEF4F8;font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#8B9BA7">{{ g.title }}</div>
+              <sc-for list="{{ g.items }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #F3F7FA;cursor:pointer;min-height:44px" style-hover="background:#F8FBFD">
+                  <span class="ms" style="font-size:20px;color:#0079AD">{{ r.icon }}</span>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:13.5px;font-weight:700">{{ r.label }}</div>
+                    <div style="font-size:11px;font-weight:500;color:#8B9BA7;margin-top:2px">{{ r.sub }}</div>
+                  </div>
+                  <div style="font-size:12px;font-weight:800;color:{{ r.valueColor }}">{{ r.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+const F = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const CYAN = '#009FE3', DEEP = '#0079AD', INK = '#06283A';
+const ACCOUNTS = [
+  { name: 'Portefeuille', sub: 'Wallet · +226 70 12 34 56', icon: 'account_balance_wallet', amount: 248500 },
+  { name: 'Compte courant', sub: 'BF76 ••• 4021 · Coris Bank', icon: 'account_balance', amount: 1284000 },
+  { name: 'Épargne Tontine', sub: 'Versement auto 25 000 F / mois', icon: 'savings', amount: 410000 },
+];
+const PAGES = {
+  dash: ['Tableau de bord', 'Votre activité · septembre 2026'],
+  transfers: ['Transferts', 'Envoyer, demander de l’argent ou recharger une ligne'],
+  bills: ['Facturier', 'Vos factures et abonnements à régler'],
+  cards: ['Cartes', 'Carte virtuelle, plafonds et sécurité'],
+  cheque: ['Chéquier', 'Demandes de carnets et suivi du carnet en cours'],
+  history: ['Historique & relevés', 'Toutes vos opérations, exportables en PDF ou CSV'],
+  benef: ['Bénéficiaires', 'Proches et contacts enregistrés'],
+  settings: ['Paramètres & sécurité', 'Profil, plafonds, sécurité et parrainage'],
+};
+class Component extends DCLogic {
+  state = { screen: 'login', page: 'dash', remember: true, search: '', acct: 0, amount: '75000',
+    tab: 0, cap: 800000, locked: false, nfc: true, online: true, cheque: 1, agency: 0,
+    histFilter: 'Tout', benefSearch: '' };
+  set = (o) => this.setState(o);
+  go = (page) => () => this.setState({ page });
+  renderVals() {
+    const s = this.state;
+    const amt = parseInt(s.amount || '0', 10);
+    const fee = Math.round(amt * 0.005);
+    const acc = ACCOUNTS[s.acct];
+    const sel = (on) => ({ bg: on ? CYAN : '#fff', fg: on ? INK : '#3C4A54', border: on ? CYAN : '#E3EDF4' });
+    const tx = (icon, name, ref, channel, date, amount, kind, status) => ({
+      icon, name, ref, channel, date, amount,
+      iconBg: kind === 'in' ? '#E3F3EA' : '#F2F8FC',
+      iconFg: kind === 'in' ? '#0E8F63' : INK,
+      amountColor: kind === 'in' ? '#0E8F63' : INK,
+      status, statusBg: status === 'Validée' ? '#E3F3EA' : (status === 'En attente' ? '#FFF4B8' : '#FBE4E4'),
+      statusFg: status === 'Validée' ? '#0B6E4C' : (status === 'En attente' ? '#6B5A00' : '#9B2C2C'),
+    });
+    const txs = [
+      tx('south_west', 'Dépôt agent Zone 4', 'CM418206', 'Agent', "Aujourd'hui", '+150 000 F', 'in', 'Validée'),
+      tx('arrow_outward', 'Ibrahim Sawadogo', 'CM418198', 'Wallet', "Aujourd'hui", '−25 000 F', 'out', 'Validée'),
+      tx('storefront', 'Alimentation Wend-Kuuni', 'CM418177', 'Paiement marchand', 'Hier', '−7 400 F', 'out', 'Validée'),
+      tx('bolt', 'SONABEL', 'CM418154', 'Facturier', 'Hier', '−18 750 F', 'out', 'Validée'),
+      tx('savings', 'Épargne Tontine', 'CM418120', 'Versement auto', '2 sept.', '−25 000 F', 'out', 'En attente'),
+      tx('credit_card', 'Jumia Burkina', 'CM418090', 'Carte virtuelle', '1 sept.', '−24 900 F', 'out', 'Rejetée'),
+    ];
+    const bar = [42, 58, 31, 66, 74, 49, 88, 61, 95, 52, 70, 84, 46, 78];
+    const days = ['06','07','08','09','10','11','12','13','14','15','16','17','18','19'];
+    return {
+      isLogin: s.screen === 'login', isApp: s.screen === 'app',
+      loginPoints: [
+        { icon: 'bolt', label: 'Transferts reçus en moins de 5 secondes' },
+        { icon: 'storefront', label: 'Plus de 12 000 agents dans la zone UEMOA' },
+        { icon: 'shield', label: 'Compte agréé, fonds cantonnés en banque' },
+      ],
+      rememberBg: s.remember ? CYAN : '#fff',
+      rememberBorder: s.remember ? CYAN : '#BCCBD6',
+      rememberIcon: s.remember ? 'check' : '',
+      toggleRemember: () => this.set({ remember: !s.remember }),
+      doLogin: () => this.set({ screen: 'app', page: 'dash' }),
+      logout: () => this.set({ screen: 'login' }),
+      nav: [
+        ['dash', 'Tableau de bord', 'grid_view', ''],
+        ['transfers', 'Transferts', 'send', ''],
+        ['bills', 'Facturier', 'receipt_long', '3'],
+        ['cards', 'Cartes', 'credit_card', ''],
+        ['cheque', 'Chéquier', 'menu_book', ''],
+        ['history', 'Historique & relevés', 'history', ''],
+        ['benef', 'Bénéficiaires', 'contacts', ''],
+        ['settings', 'Paramètres & sécurité', 'settings', ''],
+      ].map(([id, label, icon, badge]) => ({
+        label, icon, badge, go: this.go(id),
+        bg: s.page === id ? 'rgba(255,255,255,0.18)' : 'transparent',
+        fg: s.page === id ? '#fff' : '#DCEEF8',
+        weight: s.page === id ? 800 : 600,
+        badgeDisplay: badge ? 'block' : 'none',
+      })),
+      pageTitle: (PAGES[s.page] || PAGES.dash)[0],
+      pageSub: (PAGES[s.page] || PAGES.dash)[1],
+      search: s.search, setSearch: (e) => this.set({ search: e.target.value }),
+      goSettings: this.go('settings'), goHistory: this.go('history'),
+      isDash: s.page === 'dash', isTransfers: s.page === 'transfers', isBills: s.page === 'bills',
+      isCards: s.page === 'cards', isCheque: s.page === 'cheque', isHistory: s.page === 'history',
+      isBenef: s.page === 'benef', isSettings: s.page === 'settings',
+      kpis: [
+        { label: 'Solde du portefeuille', value: F(248500) + ' F', icon: 'account_balance_wallet', trend: 'Disponible immédiatement', trendColor: '#7C8B96' },
+        { label: 'Reçu ce mois', value: F(430000) + ' F', icon: 'south_west', trend: '+12 % vs août', trendColor: '#0E8F63' },
+        { label: 'Dépensé ce mois', value: F(186900) + ' F', icon: 'trending_down', trend: '27 opérations', trendColor: '#7C8B96' },
+        { label: 'À régler', value: F(43250) + ' F', icon: 'schedule', trend: '3 factures en attente', trendColor: '#8A6A00' },
+      ],
+      chart: bar.map((h, i) => ({ height: h + '%', day: days[i], color: i === 8 ? CYAN : '#CDE8F7' })),
+      quickActions: [
+        { icon: 'arrow_outward', label: 'Envoyer de l’argent', sub: 'Wallet, banque ou autre réseau', bg: CYAN, fg: INK, go: this.go('transfers') },
+        { icon: 'south_west', label: 'Recevoir', sub: 'Votre QR et votre identifiant', bg: '#F2F8FC', fg: INK, go: this.go('transfers') },
+        { icon: 'receipt_long', label: 'Payer une facture', sub: '3 échéances ce mois', bg: '#F2F8FC', fg: INK, go: this.go('bills') },
+        { icon: 'download', label: 'Relevé du mois', sub: 'PDF ou CSV', bg: '#F2F8FC', fg: INK, go: this.go('history') },
+      ],
+      txCols: ['Opération', 'Canal', 'Date', 'Montant', 'Statut'].map(label => ({ label })),
+      txs, allTxs: txs.concat([
+        tx('call_received', 'Fatou Kaboré', 'CM418044', 'Wallet', '31 août', '+40 000 F', 'in', 'Validée'),
+        tx('sim_card', 'Recharge crédit', 'CM418020', 'Crédit tél.', '30 août', '−5 000 F', 'out', 'Validée'),
+        tx('water_drop', 'ONEA', 'CM417996', 'Facturier', '29 août', '−9 500 F', 'out', 'Validée'),
+        tx('swap_horiz', 'Vers compte courant', 'CM417950', 'Interne', '28 août', '−200 000 F', 'out', 'Validée'),
+      ]),
+      transferTabs: ['Envoyer', 'Demander', 'Recharge crédit'].map((label, i) => ({
+        label, ...sel(i === s.tab), pick: () => this.set({ tab: i }),
+      })),
+      accounts: ACCOUNTS.map((a, i) => {
+        const on = i === s.acct;
+        return { name: a.name, sub: a.sub, icon: a.icon, balance: F(a.amount) + ' F',
+          rowBg: on ? '#F2F8FC' : '#fff', border: on ? CYAN : '#E3EDF4',
+          iconBg: on ? CYAN : '#F2F8FC',
+          check: on ? 'radio_button_checked' : 'radio_button_unchecked',
+          checkFg: on ? CYAN : '#D3DFE7',
+          pick: () => this.set({ acct: i }) };
+      }),
+      amountDisplay: amt ? F(amt) : '0',
+      quickAmounts: [25000, 50000, 75000, 150000].map(v => ({
+        label: F(v), ...sel(amt === v), pick: () => this.set({ amount: String(v) }),
+      })),
+      summaryRows: [
+        { k: 'Compte débité', v: acc.name },
+        { k: 'Bénéficiaire', v: 'Ibrahim Sawadogo' },
+        { k: 'Montant', v: F(amt) + ' F' },
+        { k: 'Frais', v: fee ? F(fee) + ' F' : 'Aucun' },
+        { k: 'Délai', v: 'Immédiat' },
+      ],
+      totalLine: F(amt + fee) + ' F',
+      validate: () => this.set({ page: 'history' }),
+      billGroups: [
+        { title: 'Énergie & eau', items: [
+          { icon: 'bolt', name: 'SONABEL', sub: 'Échéance le 12 septembre', amount: '18 750 F', amountColor: '#8A6A00' },
+          { icon: 'water_drop', name: 'ONEA', sub: 'Échéance le 18 septembre', amount: '9 500 F', amountColor: '#8A6A00' },
+          { icon: 'propane_tank', name: 'Gaz domestique', sub: 'Recharge à la demande', amount: '—', amountColor: '#7C8B96' },
+        ] },
+        { title: 'Télécoms & TV', items: [
+          { icon: 'wifi', name: 'Fibre & internet', sub: 'Prélèvement automatique', amount: '15 000 F', amountColor: '#7C8B96' },
+          { icon: 'tv', name: 'Bouquet TV', sub: 'Réabonnement le 22 septembre', amount: '12 000 F', amountColor: '#7C8B96' },
+          { icon: 'sim_card', name: 'Crédit & forfaits', sub: 'Tous opérateurs', amount: '—', amountColor: '#7C8B96' },
+        ] },
+        { title: 'Éducation & famille', items: [
+          { icon: 'school', name: 'Frais de scolarité', sub: 'Échéance le 30 septembre', amount: '15 000 F', amountColor: '#8A6A00' },
+          { icon: 'health_and_safety', name: 'Assurance santé', sub: 'Réglée le 5 septembre', amount: '9 800 F', amountColor: '#0E8F63' },
+        ] },
+        { title: 'État & taxes', items: [
+          { icon: 'account_balance', name: 'Impôts & taxes', sub: 'DGI · à la demande', amount: '—', amountColor: '#7C8B96' },
+          { icon: 'directions_car', name: 'Assurance auto', sub: 'Réglée le 1 septembre', amount: '46 000 F', amountColor: '#0E8F63' },
+        ] },
+      ],
+      cardStats: [
+        { label: 'Dépensé ce mois', value: F(87400) + ' F', color: INK },
+        { label: 'Disponible', value: F(Math.max(0, s.cap - 87400)) + ' F', color: DEEP },
+      ],
+      cardToggles: [
+        { icon: 'lock', label: 'Bloquer la carte', sub: 'Suspend tous les paiements', on: s.locked, toggle: () => this.set({ locked: !s.locked }) },
+        { icon: 'contactless', label: 'Sans contact', sub: 'Paiements NFC en magasin', on: s.nfc, toggle: () => this.set({ nfc: !s.nfc }) },
+        { icon: 'language', label: 'Paiements en ligne', sub: 'E-commerce et abonnements', on: s.online, toggle: () => this.set({ online: !s.online }) },
+      ].map(t => ({ ...t, trackBg: t.on ? '#0E8F63' : '#D3DFE7', justify: t.on ? 'flex-end' : 'flex-start' })),
+      cap: s.cap, capLabel: F(s.cap) + ' F',
+      setCap: (e) => this.set({ cap: parseInt(e.target.value, 10) }),
+      chequeCounts: [1, 2, 3, 5].map(n => ({ n, ...sel(n === s.cheque), pick: () => this.set({ cheque: n }) })),
+      agencies: [
+        ['Agence Ouaga 2000', 'Retrait au guichet · 5 jours'],
+        ['Agence Kwame N’Krumah', 'Retrait au guichet · 5 jours'],
+        ['Livraison à domicile', '+3 000 F · 7 jours'],
+      ].map(([name, sub], i) => ({ name, sub,
+        ring: i === s.agency ? CYAN : '#D3DFE7',
+        dot: i === s.agency ? CYAN : 'transparent',
+        pick: () => this.set({ agency: i }) })),
+      chequeRows: [
+        { k: 'Carnets demandés', v: s.cheque + (s.cheque > 1 ? ' carnets' : ' carnet') },
+        { k: 'Chèques au total', v: s.cheque * 25 + ' chèques' },
+        { k: 'Frais par carnet', v: '2 500 F' },
+        { k: 'Livraison', v: s.agency === 2 ? '3 000 F' : 'Gratuit' },
+      ],
+      chequeFee: F(s.cheque * 2500 + (s.agency === 2 ? 3000 : 0)) + ' F',
+      submitCheque: () => this.set({ page: 'history' }),
+      historyFilters: ['Tout', 'Entrées', 'Sorties', 'Factures', 'Cartes', 'En attente'].map(label => ({
+        label, ...sel(label === s.histFilter), pick: () => this.set({ histFilter: label }),
+      })),
+      benefSearch: s.benefSearch,
+      setBenefSearch: (e) => this.set({ benefSearch: e.target.value }),
+      beneficiaries: [
+        ['Ibrahim Sawadogo', 'IS', '+226 70 •• •• 12', 'Dernier envoi le 5 sept.', 'Famille'],
+        ['Fatou Kaboré', 'FK', '+226 76 •• •• 44', 'Dernier envoi le 3 sept.', 'Proche'],
+        ['Moussa Diallo', 'MD', '+226 65 •• •• 08', 'Dernier envoi le 1 sept.', 'Famille'],
+        ['Awa Nikiéma', 'AN', '+226 70 •• •• 91', 'Dernier envoi le 31 août', 'Proche'],
+        ['Salif Ouédraogo', 'SO', '+226 78 •• •• 30', 'Dernier envoi le 28 août', 'Abidjan'],
+        ['Mariam Zongo', 'MZ', '+226 74 •• •• 17', 'Dernier envoi le 24 août', 'Famille'],
+        ['Boutique Kossodo', 'BK', '+226 71 •• •• 63', 'Paiement le 20 août', 'Marchand'],
+        ['École Gounghin', 'EG', '+226 25 •• •• 55', 'Scolarité le 12 août', 'Scolarité'],
+      ].filter(b => !s.benefSearch.trim() || (b[0] + ' ' + b[4]).toLowerCase().includes(s.benefSearch.trim().toLowerCase()))
+        .map(([name, ini, phone, last, tag]) => ({ name, ini, phone, last, tag })),
+      settingGroups: [
+        { title: 'Profil', items: [
+          { icon: 'badge', label: 'Informations personnelles', sub: 'Nom, adresse, e-mail', value: 'Modifier', valueColor: DEEP },
+          { icon: 'verified', label: 'Vérification d’identité', sub: 'CNIB validée en juin 2026', value: 'Niveau 2', valueColor: '#0E8F63' },
+          { icon: 'translate', label: 'Langue', sub: 'Interface et notifications', value: 'Français', valueColor: '#7C8B96' },
+        ] },
+        { title: 'Sécurité', items: [
+          { icon: 'lock_reset', label: 'Code secret', sub: 'Modifié en juin 2026', value: 'Changer', valueColor: DEEP },
+          { icon: 'devices', label: 'Appareils connectés', sub: 'iPhone 14 · ce poste', value: 'Voir', valueColor: DEEP },
+          { icon: 'sms', label: 'Double authentification', sub: 'Code SMS à chaque connexion', value: 'Activée', valueColor: '#0E8F63' },
+          { icon: 'history_toggle_off', label: 'Journal d’activité', sub: 'Connexions et validations', value: 'Consulter', valueColor: DEEP },
+        ] },
+        { title: 'Compte et services', items: [
+          { icon: 'speed', label: 'Plafonds du portefeuille', sub: 'Encours 2 000 000 F · 500 000 F par envoi', value: 'Relever', valueColor: DEEP },
+          { icon: 'savings', label: 'Épargne programmée', sub: '25 000 F le 30 de chaque mois', value: 'Active', valueColor: '#0E8F63' },
+          { icon: 'group_add', label: 'Parrainage', sub: '3 filleuls · 2 000 F gagnés', value: 'Partager', valueColor: DEEP },
+          { icon: 'description', label: 'Relevés automatiques', sub: 'Envoi mensuel par e-mail', value: 'Activé', valueColor: '#0E8F63' },
+        ] },
+      ],
+    };
+  }
+}
+
+</script>
+</body>
+</html>
